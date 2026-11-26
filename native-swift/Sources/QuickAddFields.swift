@@ -38,14 +38,15 @@ struct QuickAddFields: View {
                 Text("Calories").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                 TextField("250", text: $calories).keyboardType(.decimalPad).font(.title2.bold()).padding(10).background(Theme.input, in: RoundedRectangle(cornerRadius: 10)).accessibilityLabel("Quick add calories")
             }
-            HStack(spacing: 10) {
-                legend("Protein", id: "protein", QuickAdd.grams(kcal, percent: split.macroProteinPct, kcalPerGram: 4), Theme.protein)
-                Spacer(minLength: 0)
-                legend("Carbs", id: "carbs", QuickAdd.grams(kcal, percent: split.macroCarbsPct, kcalPerGram: 4), Theme.carbs)
-                Spacer(minLength: 0)
-                legend("Fat", id: "fat", QuickAdd.grams(kcal, percent: split.macroFatPct, kcalPerGram: 9), Theme.fat)
-            }.minimumScaleFactor(0.75).lineLimit(1).padding(.top, 4)
-            MacroRatioSlider(settings: $split).frame(height: 52)
+            MacroRatioSlider(settings: $split, spacing: 10) { split in
+                HStack(spacing: 10) {
+                    legend("Protein", id: "protein", QuickAdd.grams(kcal, percent: split.macroProteinPct, kcalPerGram: 4), Theme.protein)
+                    Spacer(minLength: 0)
+                    legend("Carbs", id: "carbs", QuickAdd.grams(kcal, percent: split.macroCarbsPct, kcalPerGram: 4), Theme.carbs)
+                    Spacer(minLength: 0)
+                    legend("Fat", id: "fat", QuickAdd.grams(kcal, percent: split.macroFatPct, kcalPerGram: 9), Theme.fat)
+                }.minimumScaleFactor(0.75).lineLimit(1).padding(.top, 4)
+            }
         }
     }
     private func legend(_ title: LocalizedStringKey, id: String, _ grams: Double, _ color: Color) -> some View {

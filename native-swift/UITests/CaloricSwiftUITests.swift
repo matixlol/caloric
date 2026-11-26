@@ -74,7 +74,8 @@ final class CaloricSwiftUITests: XCTestCase {
 
     private func launch(_ extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-ui-testing", "-seed-food"] + extra
+        // Queries use English labels; pin the language so a Spanish simulator still matches.
+        app.launchArguments = ["-ui-testing", "-seed-food", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + extra
         app.launch()
         XCTAssertTrue(app.staticTexts["Today"].firstMatch.waitForExistence(timeout: 10))
         return app

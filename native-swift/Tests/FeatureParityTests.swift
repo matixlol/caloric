@@ -110,6 +110,18 @@ final class FeatureParityTests: XCTestCase {
         XCTAssertEqual(foods.map(\.verified), [true, nil])
         XCTAssertEqual(foods.map(\.accessibilityName), ["Aduki Beans, verified", "Aduki"])
     }
+    func testMacroRatioSplitClampsEachHandleBetweenItsNeighbors() {
+        let base = UserSettings(calorieGoal: 2000, macroProteinPct: 30, macroCarbsPct: 50, macroFatPct: 20)
+        let first = base.splitting(at: 45, first: true)
+        XCTAssertEqual([first.macroProteinPct, first.macroCarbsPct, first.macroFatPct], [45, 35, 20])
+        let pastSecond = base.splitting(at: 95, first: true)
+        XCTAssertEqual([pastSecond.macroProteinPct, pastSecond.macroCarbsPct, pastSecond.macroFatPct], [80, 0, 20])
+        let second = base.splitting(at: 10, first: false)
+        XCTAssertEqual([second.macroProteinPct, second.macroCarbsPct, second.macroFatPct], [30, 0, 70])
+        let pastEnd = base.splitting(at: 130, first: false)
+        XCTAssertEqual([pastEnd.macroProteinPct, pastEnd.macroCarbsPct, pastEnd.macroFatPct], [30, 70, 0])
+        XCTAssertEqual(pastEnd.calorieGoal, 2000)
+    }
     func testWidgetPercentagesCanExceedGoalAndUseSelectedMacroRatios() {
         let snapshot = WidgetSnapshot(nutrition: Nutrition(calories: 3300, protein: 300, carbs: 0, fat: 0), settings: UserSettings(calorieGoal: 2200), day: "2026-10-07")
         XCTAssertEqual(snapshot.calorieProgress, 150); XCTAssertEqual(snapshot.proteinProgress, 182)
