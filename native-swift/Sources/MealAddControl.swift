@@ -18,7 +18,7 @@ struct MealAddButton: View {
             .holdFocus(holding, cornerRadius: 24)
             .overlay(MealAddControl(enabled: enabled, tapped: tapped, began: began, moved: moved, ended: ended).accessibilityHidden(true))
             .accessibilityElement(children: .ignore).accessibilityAddTraits(.isButton)
-            .accessibilityLabel("Add food to \(meal.label)")
+            .accessibilityLabel(meal.addFoodLabel)
             .accessibilityValue(holding ? "Choosing meal action" : "")
             .accessibilityAction { tapped() }
             .accessibilityAction(named: "Scan barcode") { scan() }

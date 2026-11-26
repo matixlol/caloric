@@ -73,4 +73,6 @@ Build 27 fixes the voice-note start animation: the text field's glass now morphs
 
 Build 28 stops voice notes and messages from silently disappearing when you leave the app right after sending. The app keeps running in the background until the server has the message, then resumes the reply when you return. If the upload still can't finish, the chat shows “Your message wasn't sent.” with a Retry button that resends the same recording.
 
+Build 32 adds Argentine Spanish. An iPhone in Español (Argentina) gets the `es-AR` strings, and any other Spanish uses the same strings through the `es` fallback. The app, widget, Siri phrases and permission prompts are all translated, and dates and numbers follow the device locale. After adding UI text, build for the simulator and run `python3 scripts/check-localization.py --build-dir <derivedData> --sync` to add the new keys, then translate them (the check fails until every key has `es-AR` and `es`).
+
 The widget uses App Group `group.lol.mati.caloric.swift` and bundle ID `lol.mati.caloric.swift.CaloricWidget`. Daily backups use the separate `iCloud.lol.mati.caloric.swift` CloudDocuments container. Camera, microphone and iCloud behavior require verification on a device; simulator tests cover manual barcode entry and synthetic voice gestures. Native app updates ship through TestFlight.

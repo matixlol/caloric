@@ -1,0 +1,103 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Log calories in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Log calories in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Anotá calorías en ${applicationName}",
+              "Agregá calorías en ${applicationName}"
+            ]
+          }
+        },
+        "es-AR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Anotá calorías en ${applicationName}",
+              "Agregá calorías en ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Log food in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Log food in ${applicationName}",
+              "Add food in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Anotá comida en ${applicationName}",
+              "Agregá comida en ${applicationName}",
+              "Registrá comida en ${applicationName}"
+            ]
+          }
+        },
+        "es-AR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Anotá comida en ${applicationName}",
+              "Agregá comida en ${applicationName}",
+              "Registrá comida en ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "What's my ${nutrient} in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "What's my ${nutrient} in ${applicationName}",
+              "Show my ${applicationName} totals"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Cuánto llevo de ${nutrient} en ${applicationName}",
+              "Mostrá mis totales de ${applicationName}"
+            ]
+          }
+        },
+        "es-AR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Cuánto llevo de ${nutrient} en ${applicationName}",
+              "Mostrá mis totales de ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

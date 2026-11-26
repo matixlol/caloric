@@ -28,7 +28,7 @@ struct TodayView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
                       VStack(alignment: .leading, spacing: 1) {
-                        Text(dayOffset == 0 ? "Today" : dayOffset == -1 ? "Yesterday" : selectedDate.formatted(.dateTime.month(.abbreviated).day())).screenTitle()
+                        Text(dayOffset == 0 ? String(localized: "Today") : dayOffset == -1 ? String(localized: "Yesterday") : selectedDate.formatted(.dateTime.month(.abbreviated).day())).screenTitle()
                         Text(selectedDate.formatted(.dateTime.weekday(.wide).month(.wide).day().year()))
                             .font(.system(size: 13)).foregroundStyle(.secondary)
                       }.padding(.top, 4).accessibilityIdentifier("diary-heading")
@@ -227,7 +227,7 @@ struct NutritionSummary: View {
             }.fixedSize(horizontal: false, vertical: true)
         }.caloricCard(padding: 14).padding(.top, 0)
     }
-    private func macro(_ name: String, _ value: Double, _ goal: Int, _ color: Color) -> some View {
+    private func macro(_ name: LocalizedStringKey, _ value: Double, _ goal: Int, _ color: Color) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(name).font(.system(size: 13, weight: .semibold)).foregroundStyle(.secondary)
             (Text(Int(value.rounded()).formatted()).font(.system(size: 16, weight: .bold)) + Text(" / \(goal)").font(.system(size: 14, weight: .medium)).foregroundColor(.secondary))
@@ -300,7 +300,7 @@ struct FoodRowContent: View {
     var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(row.data.foodName).font(.system(size: 16)).foregroundStyle(.primary)
+                Text(row.data.displayName).font(.system(size: 16)).foregroundStyle(.primary)
                 Text(row.data.meta).font(.system(size: 12)).foregroundStyle(.secondary)
                 if row.data.nutrition?.hasCalorieMismatch == true { CalorieMismatchBadge() }
             }

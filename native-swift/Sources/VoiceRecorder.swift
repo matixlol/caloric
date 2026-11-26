@@ -28,8 +28,8 @@ final class VoiceRecorder {
                   type == AVAudioSession.InterruptionType.began.rawValue else { return }
             Task { @MainActor [weak self] in
                 guard let self, recording || starting else { return }
-                _ = stop(cancelled: true)
-                error = "Recording was interrupted and discarded. Hold the microphone to try again."
+                stop(cancelled: true)
+                error = String(localized: "Recording was interrupted and discarded. Hold the microphone to try again.")
             }
         }
     }
@@ -73,7 +73,7 @@ final class VoiceRecorder {
         @unknown default: granted = false
         }
         guard startID == id else { return }
-        guard granted else { error = "Allow microphone access in Settings to log food with voice."; return }
+        guard granted else { error = String(localized: "Allow microphone access in Settings to log food with voice."); return }
         do {
             // Audio-route activation and starting the audio queue can each take hundreds of
             // milliseconds (more with Bluetooth). Do both off the main thread so touch feedback,
@@ -113,8 +113,8 @@ final class VoiceRecorder {
             }
         } catch {
             guard startID == id else { return }
-            _ = stop(cancelled: true)
-            self.error = "Could not start recording. \(error.localizedDescription)"
+            stop(cancelled: true)
+            self.error = String(localized: "Could not start recording. \(error.localizedDescription)")
         }
     }
     /// Called on touch down, before the recording card appears, so it never shows the previous note.
@@ -157,7 +157,7 @@ final class VoiceRecorder {
         simulatedStart = nil
         #endif
         let keep = active != nil && !cancelled && elapsed >= 0.4
-        if active != nil, !cancelled, !keep { error = "Hold the microphone while speaking, then release to send." }
+        if active != nil, !cancelled, !keep { error = String(localized: "Hold the microphone while speaking, then release to send.") }
         audioQueue.async {
             active?.stop()
             try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)

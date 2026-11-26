@@ -23,7 +23,7 @@ extension View {
 }
 
 struct PrimaryButton: View {
-    let title: String
+    let title: LocalizedStringKey
     var enabled = true
     let action: () -> Void
     var body: some View {
@@ -34,7 +34,7 @@ struct PrimaryButton: View {
 
 struct NativeIconButton: View {
     let symbol: String
-    let label: String
+    let label: LocalizedStringKey
     let action: () -> Void
     var body: some View {
         Button(action: action) { Image(systemName: symbol).font(.system(size: 18, weight: .semibold)).frame(width: 20, height: 20) }
@@ -68,9 +68,9 @@ struct MacroBadges: View {
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 7))
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel([n?.protein.map { "Protein \(grams($0, whole: wholeGrams))" },
-                                     n?.carbs.map { "Carbs \(grams($0, whole: wholeGrams))" },
-                                     n?.fat.map { "Fat \(grams($0, whole: wholeGrams))" }].compactMap { $0 }.joined(separator: ", "))
+                .accessibilityLabel([n?.protein.map { String(localized: "Protein \(grams($0, whole: wholeGrams))") },
+                                     n?.carbs.map { String(localized: "Carbs \(grams($0, whole: wholeGrams))") },
+                                     n?.fat.map { String(localized: "Fat \(grams($0, whole: wholeGrams))") }].compactMap { $0 }.joined(separator: ", "))
             }
             if nutrition?.hasCalorieMismatch == true { Image(systemName: "exclamationmark.circle.fill").font(.system(size: 12)).foregroundStyle(Theme.carbs).accessibilityLabel("Calories and macros differ by more than 15 percent") }
         }.padding(.top, 4).minimumScaleFactor(0.8)

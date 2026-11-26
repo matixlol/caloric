@@ -82,6 +82,10 @@ enum SiriLog {
         return nil
     }
 
+    /// English and Spanish unit words ("30 gramos de avena", "2 porciones de avena").
+    static let gramWords = ["g", "gram", "grams", "gr", "grs", "gramo", "gramos"]
+    static let portionWords = ["portion", "portions", "serving", "servings", "porcion", "porción", "porciones", "racion", "ración", "raciones"]
+
     /// Splits an utterance such as "30 grams of oats", "2 portions of oats" or "oats" into an
     /// amount, a unit and the food name. Siri phrases cannot interpolate String parameters, so
     /// the whole elicited answer arrives here. Decimal amounts (rare by voice) fall through to
@@ -90,21 +94,21 @@ enum SiriLog {
         var words = normalize(text).split(separator: " ").map(String.init)
         // "30g" and "30grams" arrive glued when punctuation never separated them.
         for index in words.indices.reversed() {
-            if let match = words[index].firstMatch(of: /^([0-9]+)(g(rams?)?)$/) {
+            if let match = words[index].firstMatch(of: /^([0-9]+)(g(rams?)?|grs?|gramos?)$/) {
                 words.replaceSubrange(index...index, with: [String(match.1), String(match.2)])
             }
         }
         if words.count >= 2, let amount = Double(words[0]), amount > 0 {
-            let gramUnit = ["g", "gram", "grams"].contains(words[1])
-            let portionUnit = ["portion", "portions", "serving", "servings"].contains(words[1])
+            let gramUnit = gramWords.contains(words[1])
+            let portionUnit = portionWords.contains(words[1])
             if gramUnit || portionUnit {
                 var rest = words.dropFirst(2)
-                if rest.first == "of" { rest = rest.dropFirst() }
+                if rest.first == "of" || rest.first == "de" { rest = rest.dropFirst() }
                 let name = rest.joined(separator: " ")
                 if !name.isEmpty { return (amount, gramUnit ? .grams : .portions, name) }
             }
         }
-        let quantityWords = ["g", "gram", "grams", "portion", "portions", "serving", "servings", "of"]
+        let quantityWords = gramWords + portionWords + ["of", "de"]
         while let first = words.first, Double(first) != nil || quantityWords.contains(first) { words.removeFirst() }
         return (nil, .portions, words.joined(separator: " "))
     }
@@ -139,9 +143,9 @@ enum SiriLog {
         case .portions:
             return (serving, Portion.sanitize(amount ?? 1), nutrition)
         case .grams:
-            guard let amount, amount.isFinite, amount > 0 else { throw SiriIntentError(message: "How many grams should I log?") }
+            guard let amount, amount.isFinite, amount > 0 else { throw SiriIntentError(message: String(localized: "How many grams should I log?")) }
             guard let base = grams(in: serving), base > 0 else {
-                throw SiriIntentError(message: "I don't know the gram weight of this food. Log it once in Caloric and Siri will remember the serving.")
+                throw SiriIntentError(message: String(localized: "I don't know the gram weight of this food. Log it once in Caloric and Siri will remember the serving."))
             }
             return ("\(String(format: "%g", amount)) g", 1, nutrition?.multiplied(by: amount / base))
         }
@@ -160,55 +164,66 @@ enum SiriLog {
     }
 }
 
-/// Wording Siri speaks, kept pure for tests.
+/// Wording Siri speaks, kept pure for tests. Sentences follow the app's language; numbers follow the device locale.
 enum SiriText {
-    static func count(_ value: Double) -> String {
+    static func count(_ value: Double, locale: Locale = .autoupdatingCurrent) -> String {
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal
-        formatter.locale = Locale(identifier: "en_US")
+        formatter.locale = locale
         formatter.maximumFractionDigits = 0
         return formatter.string(from: NSNumber(value: value.rounded())) ?? "\(Int(value.rounded()))"
     }
 
     static func logged(name: String, portion: Double, gramAmount: Double?, meal: Meal, nutrition: Nutrition?, today: Double, goal: Double) -> String {
-        let description = gramAmount.map { "\(count($0)) g of \(name)" } ?? "\(Portion.label(portion)) of \(name)"
-        var sentence = "Logged \(description) to \(meal.label), \(count(nutrition?.calories ?? 0)) kcal."
-        if goal > 0 { sentence += " You're at \(count(today)) of \(count(goal)) kcal today." }
+        let description = gramAmount.map { String(localized: "\(count($0)) g of \(name)") }
+            ?? String(localized: "\(Portion.label(portion)) of \(name)")
+        var sentence = String(localized: "Logged \(description) to \(meal.sentenceLabel), \(count(nutrition?.calories ?? 0)) kcal.")
+        if goal > 0 { sentence += " " + String(localized: "You're at \(count(today)) of \(count(goal)) kcal today.") }
         return sentence
     }
 
     static func loggedCalories(_ calories: Double, meal: Meal, today: Double, goal: Double) -> String {
-        var sentence = "Logged \(count(calories)) calories to \(meal.label)."
-        if goal > 0 { sentence += " You're at \(count(today)) of \(count(goal)) kcal today." }
+        var sentence = String(localized: "Logged \(count(calories)) calories to \(meal.sentenceLabel).")
+        if goal > 0 { sentence += " " + String(localized: "You're at \(count(today)) of \(count(goal)) kcal today.") }
         return sentence
     }
 
     static func totals(_ nutrition: Nutrition, settings: UserSettings) -> String {
-        "Today you're at \(count(nutrition.calories ?? 0)) of \(count(Double(settings.calorieGoal))) kcal, "
-            + "protein \(count(nutrition.protein ?? 0)) of \(count(Double(settings.proteinGoal))) g, "
-            + "carbs \(count(nutrition.carbs ?? 0)) of \(count(Double(settings.carbsGoal))) g, "
-            + "fat \(count(nutrition.fat ?? 0)) of \(count(Double(settings.fatGoal))) g."
+        let calories = count(nutrition.calories ?? 0), calorieGoal = count(Double(settings.calorieGoal))
+        let protein = count(nutrition.protein ?? 0), proteinGoal = count(Double(settings.proteinGoal))
+        let carbs = count(nutrition.carbs ?? 0), carbsGoal = count(Double(settings.carbsGoal))
+        let fat = count(nutrition.fat ?? 0), fatGoal = count(Double(settings.fatGoal))
+        return String(localized: "Today you're at \(calories) of \(calorieGoal) kcal, protein \(protein) of \(proteinGoal) g, carbs \(carbs) of \(carbsGoal) g, fat \(fat) of \(fatGoal) g.")
     }
 
     static func nutrient(_ nutrient: SiriNutrient, nutrition: Nutrition, settings: UserSettings) -> String {
         switch nutrient {
         case .calories:
-            let goal = Double(settings.calorieGoal)
+            let goal = Double(settings.calorieGoal), logged = count(nutrition.calories ?? 0)
             return goal > 0
-                ? "You've logged \(count(nutrition.calories ?? 0)) of \(count(goal)) kcal today."
-                : "You've logged \(count(nutrition.calories ?? 0)) kcal today."
-        case .protein: return remaining(nutrition.protein, goal: Double(settings.proteinGoal), name: "protein")
-        case .carbs: return remaining(nutrition.carbs, goal: Double(settings.carbsGoal), name: "carbs")
-        case .fat: return remaining(nutrition.fat, goal: Double(settings.fatGoal), name: "fat")
+                ? String(localized: "You've logged \(logged) of \(count(goal)) kcal today.")
+                : String(localized: "You've logged \(logged) kcal today.")
+        case .protein:
+            let (logged, left, goal) = remaining(nutrition.protein, goal: Double(settings.proteinGoal))
+            guard let goal else { return String(localized: "You've logged \(logged) g of protein today.") }
+            return goal ? String(localized: "You've hit your protein goal — \(logged) g today.") : String(localized: "You've logged \(logged) g of protein today, \(left) g to go.")
+        case .carbs:
+            let (logged, left, goal) = remaining(nutrition.carbs, goal: Double(settings.carbsGoal))
+            guard let goal else { return String(localized: "You've logged \(logged) g of carbs today.") }
+            return goal ? String(localized: "You've hit your carbs goal — \(logged) g today.") : String(localized: "You've logged \(logged) g of carbs today, \(left) g to go.")
+        case .fat:
+            let (logged, left, goal) = remaining(nutrition.fat, goal: Double(settings.fatGoal))
+            guard let goal else { return String(localized: "You've logged \(logged) g of fat today.") }
+            return goal ? String(localized: "You've hit your fat goal — \(logged) g today.") : String(localized: "You've logged \(logged) g of fat today, \(left) g to go.")
         }
     }
 
-    private static func remaining(_ value: Double?, goal: Double, name: String) -> String {
+    /// Formatted grams logged and left, and whether the goal is hit (nil without a goal).
+    private static func remaining(_ value: Double?, goal: Double) -> (logged: String, left: String, hit: Bool?) {
         let logged = count(value ?? 0)
-        guard goal > 0 else { return "You've logged \(logged) g of \(name) today." }
+        guard goal > 0 else { return (logged, "", nil) }
         let left = max(0, goal - (value ?? 0))
-        return left <= 0 ? "You've hit your \(name) goal — \(logged) g today."
-            : "You've logged \(logged) g of \(name) today, \(count(left)) g to go."
+        return (logged, count(left), left <= 0)
     }
 }
 
@@ -221,7 +236,7 @@ enum SiriDiary {
             return (store.entries, store.settings)
         }
         guard let userID = NativeAuth.shared.user?.id else {
-            throw SiriIntentError(message: "Open Caloric and sign in first.")
+            throw SiriIntentError(message: String(localized: "Open Caloric and sign in first."))
         }
         return try read(userID: userID)
     }
@@ -240,7 +255,7 @@ enum SiriDiary {
             return try store.add(food: food, meal: meal, portion: portion)
         }
         guard let userID = NativeAuth.shared.user?.id else {
-            throw SiriIntentError(message: "Open Caloric and sign in first.")
+            throw SiriIntentError(message: String(localized: "Open Caloric and sign in first."))
         }
         let database = try SQLiteStore(url: AppStore.databaseURL(userID: userID))
         let rows = try database.loadEntries()
@@ -304,11 +319,11 @@ enum SiriIntents {
     static func logFood(spoken: String, amount: Double?, unit: SiriServingUnit?) async throws -> String {
         let parsed = SiriLog.parseSpoken(spoken)
         let name = parsed.name
-        guard !name.isEmpty else { throw SiriIntentError(message: "Which food should I log?") }
+        guard !name.isEmpty else { throw SiriIntentError(message: String(localized: "Which food should I log?")) }
         let resolvedAmount = amount ?? parsed.amount
         let resolvedUnit = unit ?? parsed.unit
         if let resolvedAmount, !(resolvedAmount.isFinite && resolvedAmount > 0 && resolvedAmount <= 100000) {
-            throw SiriIntentError(message: "Use an amount between 0 and 100,000.")
+            throw SiriIntentError(message: String(localized: "Use an amount between 0 and 100,000."))
         }
         let meal = SiriLog.meal()
         let diary = try SiriDiary.load()
@@ -320,7 +335,7 @@ enum SiriIntents {
             // First-time foods resolve through the same search the app's food screen uses.
             let results = try? await APIClient().search(name, provider: "all")
             guard let result = results?.first else {
-                throw SiriIntentError(message: "I couldn't find \(name). Add it in Caloric once and Siri will remember it.")
+                throw SiriIntentError(message: String(localized: "I couldn't find \(name). Add it in Caloric once and Siri will remember it."))
             }
             food = result
         }
@@ -337,14 +352,14 @@ enum SiriIntents {
 
     static func logCalories(_ spoken: Double) async throws -> String {
         guard let calories = QuickAdd.calories("\(spoken)") else {
-            throw SiriIntentError(message: "Calories must be between 1 and 10,000.")
+            throw SiriIntentError(message: String(localized: "Calories must be between 1 and 10,000."))
         }
         let meal = SiriLog.meal()
         let diary = try SiriDiary.load()
         let food = SearchFood(id: "quick", canonicalKey: "quick", source: "manual", sourceLabel: "",
-                              name: "Quick add", serving: "Manual entry",
+                              name: QuickAdd.storedName, serving: QuickAdd.storedServing,
                               nutrition: QuickAdd.nutrition(calories: calories, split: diary.settings))
-        let row = try SiriDiary.append(food, meal: meal, portion: 1)
+        _ = try SiriDiary.append(food, meal: meal, portion: 1)
         let (totals, settings) = SiriDiary.todayTotals(from: try SiriDiary.load())
         return SiriText.loggedCalories(calories, meal: meal, today: totals.calories ?? 0, goal: Double(settings.calorieGoal))
     }

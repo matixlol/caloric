@@ -8,7 +8,7 @@ enum QuickCalories {
         return values[min(values.count - 1, Int((delta / 25).rounded()))]
     }
     static func food(_ calories: Double, split: UserSettings) -> SearchFood {
-        SearchFood(id: "quick", canonicalKey: "quick", source: "manual", sourceLabel: "", name: "Quick add", serving: "Manual entry", nutrition: QuickAdd.nutrition(calories: calories, split: split))
+        SearchFood(id: "quick", canonicalKey: "quick", source: "manual", sourceLabel: "", name: QuickAdd.storedName, serving: QuickAdd.storedServing, nutrition: QuickAdd.nutrition(calories: calories, split: split))
     }
 }
 
@@ -39,25 +39,25 @@ struct QuickAddFields: View {
                 TextField("250", text: $calories).keyboardType(.decimalPad).font(.title2.bold()).padding(10).background(Theme.input, in: RoundedRectangle(cornerRadius: 10)).accessibilityLabel("Quick add calories")
             }
             HStack(spacing: 10) {
-                legend("Protein", QuickAdd.grams(kcal, percent: split.macroProteinPct, kcalPerGram: 4), Theme.protein)
+                legend("Protein", id: "protein", QuickAdd.grams(kcal, percent: split.macroProteinPct, kcalPerGram: 4), Theme.protein)
                 Spacer(minLength: 0)
-                legend("Carbs", QuickAdd.grams(kcal, percent: split.macroCarbsPct, kcalPerGram: 4), Theme.carbs)
+                legend("Carbs", id: "carbs", QuickAdd.grams(kcal, percent: split.macroCarbsPct, kcalPerGram: 4), Theme.carbs)
                 Spacer(minLength: 0)
-                legend("Fat", QuickAdd.grams(kcal, percent: split.macroFatPct, kcalPerGram: 9), Theme.fat)
+                legend("Fat", id: "fat", QuickAdd.grams(kcal, percent: split.macroFatPct, kcalPerGram: 9), Theme.fat)
             }.minimumScaleFactor(0.75).lineLimit(1).padding(.top, 4)
             MacroRatioSlider(settings: $split).frame(height: 52)
         }
     }
-    private func legend(_ title: String, _ grams: Double, _ color: Color) -> some View {
+    private func legend(_ title: LocalizedStringKey, id: String, _ grams: Double, _ color: Color) -> some View {
         HStack(spacing: 6) {
             Circle().fill(color).frame(width: 8, height: 8)
-            Text("\(title) \(Int(grams.rounded()))g").font(.system(size: 13, weight: .semibold)).monospacedDigit().foregroundStyle(.secondary)
-        }.accessibilityElement(children: .combine).accessibilityIdentifier("Quick add \(title.lowercased())")
+            (Text(title) + Text(verbatim: " \(Int(grams.rounded()))g")).font(.system(size: 13, weight: .semibold)).monospacedDigit().foregroundStyle(.secondary)
+        }.accessibilityElement(children: .combine).accessibilityIdentifier("Quick add \(id)")
     }
 }
 
 struct HoldSlideButton: View {
-    let title: String
+    let title: Text
     let enabled: Bool
     var secondary = false
     let values: [Double]
@@ -72,7 +72,7 @@ struct HoldSlideButton: View {
         Button {
             guard enabled, ProcessInfo.processInfo.systemUptime - endedAt > 0.4 else { return }; tapped()
         } label: {
-            Text(title).font(.headline).lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity).padding(.vertical, 6)
+            title.font(.headline).lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity).padding(.vertical, 6)
         }.nativeActionStyle(prominent: !secondary).controlSize(.large).tint(Theme.tint).foregroundStyle(secondary ? Theme.tint : Theme.onTint).disabled(!enabled)
             .simultaneousGesture(LongPressGesture(minimumDuration: 0.26, maximumDistance: 30).sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
                 .onChanged { value in
@@ -94,7 +94,7 @@ struct HoldSlideButton: View {
                 if picking {
                     SlideValuePicker(values: values, selection: selection, calories: calories).holdFocus().offset(y: -60)
                 }
-            }.holdFocus(picking, cornerRadius: 24).accessibilityValue(picking ? "Choosing \(calories ? "calories" : "portion")" : "")
+            }.holdFocus(picking, cornerRadius: 24).accessibilityValue(picking ? (calories ? String(localized: "Choosing calories") : String(localized: "Choosing portion")) : "")
             .onChange(of: scenePhase) { _, phase in if phase != .active { picking = false; selection = nil } }
             .onChange(of: enabled) { _, enabled in if !enabled { picking = false; selection = nil } }
             .onDisappear { picking = false; selection = nil }

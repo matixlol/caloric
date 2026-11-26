@@ -8,7 +8,7 @@ struct FriendsCard: View {
     let open: (FriendSummary) -> Void
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack { Text(day == LocalDay.key() ? "Friends Today" : "Friends").font(.headline); Spacer(); if social.loadingDaily && social.summaries.isEmpty { ProgressView().controlSize(.small) } else { Text("\(social.summaries.count)").foregroundStyle(.secondary) } }
+            HStack { Text(day == LocalDay.key() ? String(localized: "Friends Today") : String(localized: "Friends")).font(.headline); Spacer(); if social.loadingDaily && social.summaries.isEmpty { ProgressView().controlSize(.small) } else { Text("\(social.summaries.count)").foregroundStyle(.secondary) } }
             if let error = social.dailyError { Text(error).font(.caption).foregroundStyle(.secondary); Button("Retry") { Task { await social.loadDaily(day) } } }
             else if social.summaries.isEmpty && !social.loadingDaily { Text("Add friends in Settings.").font(.subheadline).foregroundStyle(.secondary) }
             ForEach(social.summaries) { friend in
@@ -46,7 +46,7 @@ struct FriendsSettingsView: View {
                     Text("Your Code")
                     Spacer()
                     Button { UIPasteboard.general.string = profile.friendCode } label: {
-                        HStack(spacing: 6) { Text(profile.friendCode ?? "Unavailable").fontWeight(.semibold).monospaced(); Image(systemName: "doc.on.doc").font(.footnote) }
+                        HStack(spacing: 6) { Text(profile.friendCode ?? String(localized: "Unavailable")).fontWeight(.semibold).monospaced(); Image(systemName: "doc.on.doc").font(.footnote) }
                     }.formAction().accessibilityLabel("Copy your friend code")
                 }
                 HStack(spacing: 12) {
@@ -55,7 +55,7 @@ struct FriendsSettingsView: View {
                         .fontWeight(.semibold).formAction().disabled(code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || social.pending)
                 }
                 ForEach(social.overview?.incomingRequests ?? []) { request in
-                    socialRow(request.requester?.displayName ?? "Friend", "Wants to be friends") {
+                    socialRow(request.requester?.displayName ?? String(localized: "Friend"), "Wants to be friends") {
                         Button("Ignore") { act("friend-requests/ignore", ["requestId": request.id]) }.formAction(.secondary)
                         Button("Accept") { act("friend-requests/accept", ["requestId": request.id]) }.fontWeight(.semibold).formAction()
                     }
@@ -65,7 +65,7 @@ struct FriendsSettingsView: View {
                         .swipeActions { Button("Remove", role: .destructive) { remove = friend } }
                         .contextMenu { Button("Remove Friend", systemImage: "person.badge.minus", role: .destructive) { remove = friend } }
                 }
-                ForEach(social.overview?.outgoingRequests ?? []) { request in socialRow(request.recipient?.displayName ?? "Friend", "Request pending") { EmptyView() } }
+                ForEach(social.overview?.outgoingRequests ?? []) { request in socialRow(request.recipient?.displayName ?? String(localized: "Friend"), "Request pending") { EmptyView() } }
             }
             if social.loading { ProgressView().frame(maxWidth: .infinity) }
             if social.overview == nil || social.error != nil { Button("Refresh") { Task { await social.loadOverview(); name = social.overview?.profile.displayName ?? "" } }.formAction() }
@@ -77,10 +77,10 @@ struct FriendsSettingsView: View {
             .task { await social.loadOverview(); name = social.overview?.profile.displayName ?? "" }
             .confirmationDialog("Remove friend?", isPresented: Binding(get: { remove != nil }, set: { if !$0 { remove = nil } }), titleVisibility: .visible) {
                 if let remove { Button("Remove", role: .destructive) { act("friends/\(remove.userId)", method: "DELETE"); self.remove = nil } }
-            } message: { Text("Stop sharing daily calories with \(remove?.displayName ?? "this friend")?") }
+            } message: { Text("Stop sharing daily calories with \(remove?.displayName ?? String(localized: "this friend"))?") }
     }
     private func act(_ path: String, _ values: [String: String] = [:], method: String = "POST") { Task { await social.mutate(path, values: values, method: method) } }
-    private func socialRow<Actions: View>(_ name: String, _ meta: String, @ViewBuilder actions: () -> Actions) -> some View {
+    private func socialRow<Actions: View>(_ name: String, _ meta: LocalizedStringKey, @ViewBuilder actions: () -> Actions) -> some View {
         HStack(spacing: 16) { VStack(alignment: .leading, spacing: 2) { Text(name); Text(meta).font(.footnote).foregroundStyle(.secondary) }; Spacer(); actions() }
     }
 }
@@ -95,7 +95,7 @@ struct FriendDayView: View {
       NavigationStack {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text(route.day).font(.subheadline).foregroundStyle(.secondary)
+                Text(LocalDay.date(route.day).map { $0.formatted(.dateTime.weekday(.wide).month(.wide).day().year()) } ?? route.day).font(.subheadline).foregroundStyle(.secondary)
                 if let data {
                     let records = data.entries.map(\.record)
                     NutritionSummary(nutrition: Nutrition.total(records), settings: data.settings ?? UserSettings())
@@ -104,7 +104,7 @@ struct FriendDayView: View {
                             let entries = records.filter { $0.data.meal == meal }
                             HStack { Text(meal.label).font(.headline); Spacer(); Text("\(Int((Nutrition.total(entries).calories ?? 0).rounded())) kcal").foregroundStyle(.secondary) }
                             if entries.isEmpty { Text(meal.emptyCopy).font(.subheadline).foregroundStyle(.secondary) }
-                            ForEach(entries) { row in VStack(alignment: .leading, spacing: 4) { Text(row.data.foodName); Text(row.data.meta).font(.caption).foregroundStyle(.secondary); MacroBadges(nutrition: row.data.nutrition, multiplier: row.data.portion) }; if row.id != entries.last?.id { Divider() } }
+                            ForEach(entries) { row in VStack(alignment: .leading, spacing: 4) { Text(row.data.displayName); Text(row.data.meta).font(.caption).foregroundStyle(.secondary); MacroBadges(nutrition: row.data.nutrition, multiplier: row.data.portion) }; if row.id != entries.last?.id { Divider() } }
                         }.caloricCard()
                     }
                 } else if let error { Text(error).foregroundStyle(.red); Button("Retry") { Task { await load() } } }

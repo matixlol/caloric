@@ -3,8 +3,50 @@ import Foundation
 enum Meal: String, Codable, CaseIterable, Identifiable {
     case breakfast, lunch, dinner, snacks
     var id: String { rawValue }
-    var label: String { rawValue.capitalized }
-    var emptyCopy: String { "No \(rawValue) entries yet." }
+    /// Localized display name. The raw value is the synced data contract and stays English.
+    var label: String {
+        switch self {
+        case .breakfast: String(localized: "Breakfast")
+        case .lunch: String(localized: "Lunch")
+        case .dinner: String(localized: "Dinner")
+        case .snacks: String(localized: "Snacks")
+        }
+    }
+    /// The meal as it reads inside a sentence ("Logged oats to Breakfast" / "Anoté avena en el desayuno").
+    var sentenceLabel: String {
+        switch self {
+        case .breakfast: String(localized: "meal.sentence.breakfast", defaultValue: "Breakfast", comment: "Meal name inside a sentence, e.g. Logged oats to Breakfast")
+        case .lunch: String(localized: "meal.sentence.lunch", defaultValue: "Lunch", comment: "Meal name inside a sentence, e.g. Logged oats to Lunch")
+        case .dinner: String(localized: "meal.sentence.dinner", defaultValue: "Dinner", comment: "Meal name inside a sentence, e.g. Logged oats to Dinner")
+        case .snacks: String(localized: "meal.sentence.snacks", defaultValue: "Snacks", comment: "Meal name inside a sentence, e.g. Logged oats to Snacks")
+        }
+    }
+    /// Primary add button title, e.g. "Add to Breakfast" / "Agregar al desayuno".
+    var addTitle: String {
+        switch self {
+        case .breakfast: String(localized: "Add to Breakfast")
+        case .lunch: String(localized: "Add to Lunch")
+        case .dinner: String(localized: "Add to Dinner")
+        case .snacks: String(localized: "Add to Snacks")
+        }
+    }
+    /// VoiceOver label of the diary's + button.
+    var addFoodLabel: String {
+        switch self {
+        case .breakfast: String(localized: "Add food to Breakfast")
+        case .lunch: String(localized: "Add food to Lunch")
+        case .dinner: String(localized: "Add food to Dinner")
+        case .snacks: String(localized: "Add food to Snacks")
+        }
+    }
+    var emptyCopy: String {
+        switch self {
+        case .breakfast: String(localized: "No breakfast entries yet.")
+        case .lunch: String(localized: "No lunch entries yet.")
+        case .dinner: String(localized: "No dinner entries yet.")
+        case .snacks: String(localized: "No snacks entries yet.")
+        }
+    }
 }
 
 struct Nutrition: Codable, Equatable {
@@ -45,7 +87,10 @@ struct FoodEntry: Codable, Equatable {
     var sortIndex: Double
     var recipeId: String?
     var recipeItems: [RecipeItem]?
-    var meta: String { [Portion.label(portion), brand, serving].compactMap { $0 }.joined(separator: " • ") }
+    var meta: String { [Portion.label(portion), brand, displayServing].compactMap { $0 }.joined(separator: " • ") }
+    /// Quick adds are stored with the English marker name and serving shared with the Expo app; show them localized.
+    var displayName: String { isQuickAdd ? QuickAdd.displayName : foodName }
+    var displayServing: String? { isQuickAdd ? QuickAdd.displayServing : serving }
 }
 
 struct RecipeItem: Codable, Equatable {
@@ -90,8 +135,15 @@ extension Nutrition {
 }
 
 enum QuickAdd {
+    /// Synced marker values; never localize these, they identify quick adds across clients.
+    static let storedName = "Quick add"
+    static let storedServing = "Manual entry"
+    static var displayName: String { String(localized: "entry.quickAdd.name", defaultValue: "Quick add", comment: "Name shown for a calories-only diary entry") }
+    static var displayServing: String { String(localized: "entry.quickAdd.serving", defaultValue: "Manual entry", comment: "Serving shown for a calories-only diary entry") }
     static func calories(_ text: String) -> Double? {
-        guard let value = Double(text.trimmingCharacters(in: .whitespacesAndNewlines)), value.isFinite, value > 0, value <= 10000 else { return nil }
+        // Spanish (and most non-English) decimal pads type a comma as the decimal separator.
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: ",", with: ".")
+        guard let value = Double(text), value.isFinite, value > 0, value <= 10000 else { return nil }
         return value.rounded()
     }
     /// Grams of a macro that supply `percent` of `calories`, at 4 kcal/g (protein, carbs) or 9 kcal/g (fat).
@@ -119,7 +171,7 @@ enum QuickAdd {
     }
 }
 
-extension FoodEntry { var isQuickAdd: Bool { foodName == "Quick add" && serving == "Manual entry" } }
+extension FoodEntry { var isQuickAdd: Bool { foodName == QuickAdd.storedName && serving == QuickAdd.storedServing } }
 
 struct FoodRecord: Codable, Identifiable, Equatable {
     var id: String
@@ -207,13 +259,22 @@ enum Portion {
         let fraction = ["", "1/4", "1/2", "3/4"][quarter]
         return quarter == 0 ? "\(whole)" : whole > 0 ? "\(whole) \(fraction)" : fraction
     }
-    static func label(_ value: Double) -> String { "\(mixed(value)) \(sanitize(value) == 1 ? "portion" : "portions")" }
+    static func label(_ value: Double) -> String {
+        let amount = mixed(value)
+        return sanitize(value) == 1 ? String(localized: "\(amount) portion") : String(localized: "\(amount) portions")
+    }
 }
 
 enum LocalDay {
     static func key(_ date: Date = Date()) -> String {
         let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
         return String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
+    }
+    /// Parses a `yyyy-MM-dd` day key back into local midnight, for display.
+    static func date(_ key: String) -> Date? {
+        let parts = key.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return nil }
+        return Calendar.current.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
     }
     static func shifted(_ offset: Int) -> Date { Calendar.current.date(byAdding: .day, value: offset, to: Date()) ?? Date() }
     static func milliseconds(_ date: Date = Date()) -> Int64 { Int64((date.timeIntervalSince1970 * 1000).rounded()) }

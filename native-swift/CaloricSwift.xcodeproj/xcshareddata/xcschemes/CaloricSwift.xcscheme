@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "EA9A479275B0F58E0CE97AEE"
+               BlueprintIdentifier = "FF9D3F9C9226B476F26E2A5D"
                BuildableName = "CaloricSwift.app"
                BlueprintName = "CaloricSwift"
                ReferencedContainer = "container:CaloricSwift.xcodeproj">
@@ -26,11 +26,13 @@
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
-      shouldUseLaunchSchemeArgsEnv = "YES">
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      language = "en"
+      region = "US">
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "EA9A479275B0F58E0CE97AEE"
+            BlueprintIdentifier = "FF9D3F9C9226B476F26E2A5D"
             BuildableName = "CaloricSwift.app"
             BlueprintName = "CaloricSwift"
             ReferencedContainer = "container:CaloricSwift.xcodeproj">
@@ -41,7 +43,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "4457C6141EB87B5AB42D16F7"
+               BlueprintIdentifier = "C091D193BE0B7C72DB739B96"
                BuildableName = "CaloricSwiftTests.xctest"
                BlueprintName = "CaloricSwiftTests"
                ReferencedContainer = "container:CaloricSwift.xcodeproj">
@@ -51,7 +53,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "31E56CA584765A64CEBEF04F"
+               BlueprintIdentifier = "DB08811C29C273D5FB9D9917"
                BuildableName = "CaloricSwiftUITests.xctest"
                BlueprintName = "CaloricSwiftUITests"
                ReferencedContainer = "container:CaloricSwift.xcodeproj">
@@ -73,7 +75,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "EA9A479275B0F58E0CE97AEE"
+            BlueprintIdentifier = "FF9D3F9C9226B476F26E2A5D"
             BuildableName = "CaloricSwift.app"
             BlueprintName = "CaloricSwift"
             ReferencedContainer = "container:CaloricSwift.xcodeproj">
@@ -90,7 +92,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "EA9A479275B0F58E0CE97AEE"
+            BlueprintIdentifier = "FF9D3F9C9226B476F26E2A5D"
             BuildableName = "CaloricSwift.app"
             BlueprintName = "CaloricSwift"
             ReferencedContainer = "container:CaloricSwift.xcodeproj">

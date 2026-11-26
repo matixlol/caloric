@@ -89,7 +89,7 @@ struct SettingsView: View {
                     Task {
                         defer { signingOut = false }
                         do { try await auth.signOut() }
-                        catch { self.error = "Could not sign out. Try again." }
+                        catch { self.error = String(localized: "Could not sign out. Try again.") }
                     }
                 }
             } message: { Text("You will need to sign in again to access your account.") }
@@ -101,8 +101,11 @@ struct SettingsView: View {
     }
     private var syncColor: Color { store.isSyncing ? Theme.tint : store.syncError != nil ? .red : store.dirty || store.lastSyncedAt == nil ? Theme.carbs : .green }
     private func load() { goal = "\(store.settings.calorieGoal)"; ratios = store.settings }
-    private var syncLabel: String { store.isSyncing ? "Syncing" : store.syncError != nil ? "Sync Failed" : store.dirty ? "Pending" : store.lastSyncedAt != nil ? "Synced" : "Not Synced" }
-    private func legend(_ text: String, _ color: Color) -> some View {
+    private var syncLabel: String {
+        store.isSyncing ? String(localized: "Syncing") : store.syncError != nil ? String(localized: "Sync Failed")
+            : store.dirty ? String(localized: "Pending") : store.lastSyncedAt != nil ? String(localized: "Synced") : String(localized: "Not Synced")
+    }
+    private func legend(_ text: LocalizedStringKey, _ color: Color) -> some View {
         HStack(spacing: 5) { Circle().fill(color).frame(width: 8, height: 8); Text(text).font(.footnote.weight(.semibold)).monospacedDigit().foregroundStyle(.secondary) }
     }
 }

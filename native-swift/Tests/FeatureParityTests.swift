@@ -75,6 +75,7 @@ final class FeatureParityTests: XCTestCase {
     }
     func testQuickAddValidationAndOptionalMacros() {
         XCTAssertEqual(QuickAdd.calories("250.6"), 251)
+        XCTAssertEqual(QuickAdd.calories("250,6"), 251, "Comma decimal separator from es-AR keyboards")
         for invalid in ["", "NaN", "infinity", "0", "-5", "10001"] { XCTAssertNil(QuickAdd.calories(invalid)) }
         XCTAssertNil(QuickAdd.nutrition(calories: "0", split: UserSettings()))
         let nutrition = QuickAdd.nutrition(calories: "400", split: UserSettings())

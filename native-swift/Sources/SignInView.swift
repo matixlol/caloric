@@ -63,7 +63,7 @@ struct SignInView: View {
         }.defaultScrollAnchor(.center).scrollDismissesKeyboard(.interactively)
             .onChange(of: method) { _, _ in codeSent = false; code = ""; error = nil }
     }
-    private func primaryButton(_ title: String, enabled: Bool, action: @escaping @MainActor () async throws -> Void) -> some View {
+    private func primaryButton(_ title: LocalizedStringKey, enabled: Bool, action: @escaping @MainActor () async throws -> Void) -> some View {
         Button { run(action) } label: {
             HStack { Spacer(); if busy { ProgressView().tint(Theme.onTint) } else { Text(title).fontWeight(.semibold) }; Spacer() }.padding(.vertical, 14)
         }.buttonStyle(.plain).foregroundStyle(Theme.onTint).background(Theme.tint, in: RoundedRectangle(cornerRadius: 10))

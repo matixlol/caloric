@@ -97,7 +97,7 @@ private struct CameraPreview: UIViewRepresentable {
                     setTorch(.auto)
                 } catch {
                     stopCamera()
-                    DispatchQueue.main.async { self.failed("Camera unavailable. Enter the barcode number below.") }
+                    DispatchQueue.main.async { self.failed(String(localized: "Camera unavailable. Enter the barcode number below.")) }
                 }
             }
         }

@@ -83,9 +83,9 @@ struct FoodSearchView: View {
                             Text("OFF \(bySource["openfoodfacts"]?.count ?? 0)").tag("openfoodfacts")
                         }.pickerStyle(.segmented).accessibilityLabel("Food source")
                     }
-                    if searching { HStack { ProgressView(); Text(barcode == nil ? "Searching…" : "Looking up barcode…").foregroundStyle(.secondary) }.font(.subheadline) }
+                    if searching { HStack { ProgressView(); Text(barcode == nil ? String(localized: "Searching…") : String(localized: "Looking up barcode…")).foregroundStyle(.secondary) }.font(.subheadline) }
                     if let error { Text(error).font(.subheadline).foregroundStyle(.red) }
-                    if !searching && error == nil && visible.isEmpty { Text(barcode == nil ? "No foods found for \"\(query)\"." : "No MFP food found for this barcode.").font(.subheadline).foregroundStyle(.secondary) }
+                    if !searching && error == nil && visible.isEmpty { Text(barcode == nil ? String(localized: "No foods found for “\(query)”.") : String(localized: "No MFP food found for this barcode.")).font(.subheadline).foregroundStyle(.secondary) }
                     LazyVStack(spacing: 0) {
                         ForEach(visible) { food in
                             FoodSelectionRow(food: food, selected: selected?.id == food.id) { selected = food; selectedRecipeID = nil; selectedPortion = 1; quick = false }
@@ -139,15 +139,15 @@ struct FoodSearchView: View {
             if quick { QuickAddFields(calories: $calories, split: $split).caloricCard(padding: 12) }
             HStack(spacing: 10) {
                 if quick { PrimaryButton(title: "Add quick", enabled: manualNutrition != nil) { addQuick(manualNutrition) } }
-                else { HoldSlideButton(title: ingredientMode ? "Add to recipe" : "Add to \(meal.label)", enabled: selected != nil || selectedRecipe != nil, values: (1...12).map { Double($0) / 4 }, selection: $portionPick, tapped: { add(portion: selectedPortion) }, committed: { add(portion: $0) }) }
-                if !ingredientMode { HoldSlideButton(title: "Quick add", enabled: true, secondary: true, values: QuickCalories.values, selection: $caloriePick, tapped: { if !quick { split = store.settings }; withAnimation { quick.toggle(); selected = nil; selectedRecipeID = nil } }, committed: { addQuick(QuickAdd.nutrition(calories: $0, split: store.settings)) }).frame(width: 108) }
+                else { HoldSlideButton(title: ingredientMode ? Text("Add to recipe") : Text(meal.addTitle), enabled: selected != nil || selectedRecipe != nil, values: (1...12).map { Double($0) / 4 }, selection: $portionPick, tapped: { add(portion: selectedPortion) }, committed: { add(portion: $0) }) }
+                if !ingredientMode { HoldSlideButton(title: Text("Quick add"), enabled: true, secondary: true, values: QuickCalories.values, selection: $caloriePick, tapped: { if !quick { split = store.settings }; withAnimation { quick.toggle(); selected = nil; selectedRecipeID = nil } }, committed: { addQuick(QuickAdd.nutrition(calories: $0, split: store.settings)) }).frame(width: 108) }
             }
         }.padding(.horizontal, 16).padding(.vertical, 12)
       }
     }
     private func addQuick(_ nutrition: Nutrition?) {
         guard let nutrition else { return }
-        do { try store.add(food: SearchFood(id: "quick", canonicalKey: "quick", source: "manual", sourceLabel: "", name: "Quick add", serving: "Manual entry", nutrition: nutrition), meal: meal, day: day); dismiss() }
+        do { try store.add(food: SearchFood(id: "quick", canonicalKey: "quick", source: "manual", sourceLabel: "", name: QuickAdd.storedName, serving: QuickAdd.storedServing, nutrition: nutrition), meal: meal, day: day); dismiss() }
         catch { self.error = error.localizedDescription }
     }
     private func add(portion: Double) {
@@ -156,14 +156,14 @@ struct FoodSearchView: View {
             else if let selected {
                 if ingredientMode {
                     let item = RecipeItem(id: UUID().uuidString.lowercased(), foodName: selected.name, brand: selected.brand, serving: selected.serving, portion: Portion.sanitize(portion), nutrition: selected.nutrition)
-                    if let recipeID { guard store.recipes.contains(where: { $0.id == recipeID }) else { throw APIError.response(404, "Recipe was removed.") }; try store.updateRecipe(id: recipeID) { $0.items.append(item) } }
-                    else if let recipeEntryID { guard let entry = store.entries.first(where: { $0.id == recipeEntryID }), let items = entry.data.recipeItems else { throw APIError.response(404, "Entry was removed.") }; try store.updateLoggedRecipe(id: recipeEntryID, items: items + [item]) }
+                    if let recipeID { guard store.recipes.contains(where: { $0.id == recipeID }) else { throw APIError.response(404, String(localized: "Recipe was removed.")) }; try store.updateRecipe(id: recipeID) { $0.items.append(item) } }
+                    else if let recipeEntryID { guard let entry = store.entries.first(where: { $0.id == recipeEntryID }), let items = entry.data.recipeItems else { throw APIError.response(404, String(localized: "Entry was removed.")) }; try store.updateLoggedRecipe(id: recipeEntryID, items: items + [item]) }
                 } else { try store.add(food: selected, meal: meal, day: day, portion: portion) }
             } else { return }
             dismiss()
         } catch { self.error = error.localizedDescription }
     }
-    private func section(_ text: String) -> some View { Text(text).font(.system(size: 15)).foregroundStyle(.secondary).padding(.horizontal, 4) }
+    private func section(_ text: LocalizedStringKey) -> some View { Text(text).font(.system(size: 15)).foregroundStyle(.secondary).padding(.horizontal, 4) }
     private func normalize(_ value: String) -> String { value.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current).trimmingCharacters(in: .whitespacesAndNewlines) }
     private func search() async {
         let identifier = UUID(); searchID = identifier
@@ -207,7 +207,7 @@ struct FoodSearchView: View {
         guard searchID == identifier, !Task.isCancelled else { return }
         page = requestedPage
         if requestedPage > 1 { var seen = Set(allFoods.map(\.canonicalKey)); allFoods.append(contentsOf: Self.interleave(sourceOrder.map { incoming[$0] ?? [] }).filter { seen.insert($0.canonicalKey).inserted }) }
-        if incoming.isEmpty { error = "Unable to search foods right now. Try again." }
+        if incoming.isEmpty { error = String(localized: "Unable to search foods right now. Try again.") }
     }
     static func interleave(_ sources: [[SearchFood]]) -> [SearchFood] {
         var result: [SearchFood] = [], seen = Set<String>(), cursors = sources.map { _ in 0 }, advanced = true
@@ -224,7 +224,7 @@ extension SearchFood {
     var nameText: Text {
         verified == true ? Text("\(name) \(Text(Image(systemName: "checkmark.seal.fill")).foregroundStyle(Theme.tint))") : Text(name)
     }
-    var accessibilityName: String { verified == true ? "\(name), verified" : name }
+    var accessibilityName: String { verified == true ? String(localized: "\(name), verified") : name }
 }
 
 struct FoodSelectionRow: View {

@@ -16,10 +16,10 @@ struct EntryDetailsView: View {
                 let n = entry.nutrition?.multiplied(by: entry.portion) ?? Nutrition()
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(alignment: .top, spacing: 12) {
-                        Text(entry.foodName).font(.system(size: 28, weight: .bold)).frame(maxWidth: .infinity, alignment: .leading)
+                        Text(entry.displayName).font(.system(size: 28, weight: .bold)).frame(maxWidth: .infinity, alignment: .leading)
                         NativeIconButton(symbol: "xmark", label: "Close details") { commitQuick(); dismiss() }
                     }
-                    Text([entry.meal.label, entry.brand, entry.serving].compactMap { $0 }.joined(separator: " • ")).font(.system(size: 14)).foregroundStyle(.secondary)
+                    Text([entry.meal.label, entry.brand, entry.displayServing].compactMap { $0 }.joined(separator: " • ")).font(.system(size: 14)).foregroundStyle(.secondary)
                     if entry.isQuickAdd {
                         QuickAddFields(calories: $calories, split: $split).caloricCard()
                         if QuickAdd.nutrition(calories: calories, split: split) == nil { Text("Enter calories from 1 to 10,000.").font(.caption).foregroundStyle(.red) }
@@ -97,7 +97,7 @@ struct EntryDetailsView: View {
         else { items.removeAll { $0.id == id } }
         store.perform { try store.updateLoggedRecipe(id: entryID, items: items) }
     }
-    private func legend(_ label: String, _ color: Color) -> some View {
+    private func legend(_ label: LocalizedStringKey, _ color: Color) -> some View {
         HStack(spacing: 6) { Circle().fill(color).frame(width: 8, height: 8); Text(label).font(.system(size: 13, weight: .semibold)).foregroundStyle(.secondary) }
     }
     private func segment(_ gramsValue: Double, _ calories: Double, _ color: Color, _ text: Color) -> some View {

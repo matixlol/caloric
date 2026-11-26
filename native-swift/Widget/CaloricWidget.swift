@@ -149,7 +149,8 @@ struct RectangularView: View {
       Text("\(kcalText(summary.calories)) kcal  \(Int(summary.calorieProgress))%")
         .font(.headline)
         .widgetAccentable()
-      Text("P \(Int(summary.proteinProgress))%  C \(Int(summary.carbsProgress))%  F \(Int(summary.fatProgress))%")
+      Text("P \(Int(summary.proteinProgress))%  C \(Int(summary.carbsProgress))%  F \(Int(summary.fatProgress))%",
+           comment: "Lock screen macro progress: protein, carbs and fat as one-letter abbreviations")
         .font(.caption)
     }
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -174,7 +175,7 @@ struct CircularView: View {
 
 /// Compact macro row sized for the square home-screen widget.
 private struct MacroBar: View {
-  let label: String
+  let label: LocalizedStringKey
   let progress: Double
   let color: Color
 
@@ -211,9 +212,9 @@ struct SmallView: View {
           .foregroundStyle(.secondary)
       }
       Spacer(minLength: 0)
-      MacroBar(label: "P", progress: summary.proteinProgress, color: MacroColor.protein)
-      MacroBar(label: "C", progress: summary.carbsProgress, color: MacroColor.carbs)
-      MacroBar(label: "F", progress: summary.fatProgress, color: MacroColor.fat)
+      MacroBar(label: "macro.letter.protein", progress: summary.proteinProgress, color: MacroColor.protein)
+      MacroBar(label: "macro.letter.carbs", progress: summary.carbsProgress, color: MacroColor.carbs)
+      MacroBar(label: "macro.letter.fat", progress: summary.fatProgress, color: MacroColor.fat)
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
   }

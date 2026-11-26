@@ -83,7 +83,7 @@ final class AppStore {
             await ensureBackup()
         } catch {
             WidgetSnapshot.clear()
-            self.error = "Could not load your local data. \(error.localizedDescription)"
+            self.error = String(localized: "Could not load your local data. \(error.localizedDescription)")
         }
     }
     @discardableResult
@@ -116,7 +116,7 @@ final class AppStore {
         let previous = row.data
         action(&row.data)
         row.data.name = row.data.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !row.data.name.isEmpty else { throw APIError.response(400, "Enter a recipe name.") }
+        guard !row.data.name.isEmpty else { throw APIError.response(400, String(localized: "Enter a recipe name.")) }
         guard row.data != previous else { return }
         row.updatedAt = max(LocalDay.milliseconds(), row.updatedAt + 1); row.dirty = true
         try persistRecipe(row)
@@ -178,7 +178,7 @@ final class AppStore {
         scheduleSync()
     }
     func saveSettings(_ data: UserSettings) throws {
-        guard data.isValid else { throw APIError.response(400, "Calories must be 100–10,000 and macro percentages must add up to 100.") }
+        guard data.isValid else { throw APIError.response(400, String(localized: "Calories must be 100–10,000 and macro percentages must add up to 100.")) }
         guard data != settings else { return }
         let row = SettingsRecord(data: data, updatedAt: max(LocalDay.milliseconds(), settingsRecord.updatedAt + 1), dirty: true)
         guard let database else { throw APIError.signedOut }
@@ -342,16 +342,16 @@ final class AppStore {
             guard userID == activeID, !Task.isCancelled else { return }
             try merge(payload, rejected: rejected)
             if let uploadError {
-                syncError = "Your saved data loaded, but local changes could not upload. \(uploadError.localizedDescription)"
+                syncError = String(localized: "Your saved data loaded, but local changes could not upload. \(uploadError.localizedDescription)")
                 retrySync(after: uploadError)
             }
-            else if dirty { syncError = "Some local changes were not accepted by the server." }
+            else if dirty { syncError = String(localized: "Some local changes were not accepted by the server.") }
             else { syncError = nil; lastSyncedAt = Date(); retryAttempt = 0 }
             PerformanceLog.mark("sync finished")
             await ensureBackup()
         } catch {
             // Offline edits remain durable and pending; foreground/reachability retries them.
-            if userID == activeID, !Task.isCancelled { syncError = "Could not sync. \(error.localizedDescription)"; retrySync(after: error) }
+            if userID == activeID, !Task.isCancelled { syncError = String(localized: "Could not sync. \(error.localizedDescription)"); retrySync(after: error) }
         }
     }
     /// Foreground / reachability refresh: skipped while a sync is running or just finished, unless edits are pending.

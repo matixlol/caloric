@@ -4,9 +4,47 @@ enum APIError: LocalizedError {
     case signedOut, response(Int, String), invalidResponse(String)
     var errorDescription: String? {
         switch self {
-        case .signedOut: "Sign in again to sync your data."
-        case let .response(code, message): "\(message) (\(code))"
-        case let .invalidResponse(path): "Server data could not be loaded at \(path)."
+        case .signedOut: String(localized: "Sign in again to sync your data.")
+        case let .response(code, message): "\(ServerMessage.localized(message)) (\(code))"
+        case let .invalidResponse(path): String(localized: "Server data could not be loaded at \(path).")
+        }
+    }
+}
+
+/// The backend answers in English. Known user-facing messages are translated here; anything else
+/// (new server copy, provider details) is shown as sent.
+enum ServerMessage {
+    static func localized(_ message: String) -> String {
+        let normalized = message.trimmingCharacters(in: .whitespacesAndNewlines.union(.init(charactersIn: "."))).lowercased()
+        return switch normalized {
+        case "request failed": String(localized: "Request failed")
+        case "ai request failed": String(localized: "AI request failed")
+        case "unauthorized": String(localized: "Your session expired. Sign in again.")
+        case "unknown error": String(localized: "Something went wrong. Try again.")
+        case "service temporarily unavailable": String(localized: "The service is temporarily unavailable. Try again in a moment.")
+        case "the ai response took too long. please try again": String(localized: "The AI response took too long. Please try again.")
+        case "the ai response was interrupted. please try again": String(localized: "The AI response was interrupted. Please try again.")
+        case "this ai turn was superseded by a newer message": String(localized: "This reply was replaced by a newer message.")
+        case "voice note transcoding timed out": String(localized: "The voice note took too long to process. Try again.")
+        case "food search failed", "unexpected search failure": String(localized: "Unable to search foods right now. Try again.")
+        case "you cannot add yourself": String(localized: "You can't add yourself.")
+        case "invalid friend code": String(localized: "Invalid friend code.")
+        case "friend code not found": String(localized: "No one has that friend code.")
+        case "friend request already pending": String(localized: "A friend request is already pending.")
+        case "already friends": String(localized: "You're already friends.")
+        case "friend not found": String(localized: "Friend not found.")
+        case "barcode must be an ean-8 or ean-13 value": String(localized: "Enter an 8, 12, or 13 digit barcode.")
+        case "barcode lookup failed", "mfp barcode lookup failed", "mfp rejected the barcode", "barcode lookup is not configured":
+            String(localized: "Barcode lookup failed. Try again or search by name.")
+        case "invalid email or password": String(localized: "Invalid email or password.")
+        case "invalid email": String(localized: "Enter a valid email.")
+        case "invalid otp", "invalid code": String(localized: "Invalid code. Check it and try again.")
+        case "otp expired", "code expired": String(localized: "The code expired. Request a new one.")
+        case "too many attempts", "too many requests. please try again later": String(localized: "Too many attempts. Try again later.")
+        case "user already exists", "user already exists. use another email": String(localized: "An account with that email already exists.")
+        case "password too short": String(localized: "The password is too short.")
+        case "password too long": String(localized: "The password is too long.")
+        default: message
         }
     }
 }
@@ -42,7 +80,7 @@ final class APIClient: SyncAPI {
         }
         return request
     }
-    func send<T: Decodable>(_ request: URLRequest, as: T.Type = T.self) async throws -> T {
+    func send<T: Decodable & Sendable>(_ request: URLRequest, as: T.Type = T.self) async throws -> T {
         let (data, response) = try await session.data(for: request)
         try Self.validate(response, data: data)
         do { return try await Self.decode(T.self, from: data) }
@@ -57,7 +95,7 @@ final class APIClient: SyncAPI {
         }
     }
     /// Large payloads (the whole diary on bootstrap) decode off the main thread.
-    nonisolated private static func decode<T: Decodable>(_ type: T.Type, from data: Data) async throws -> T {
+    nonisolated private static func decode<T: Decodable & Sendable>(_ type: T.Type, from data: Data) async throws -> T {
         try JSONDecoder().decode(type, from: data)
     }
     func reauthenticate(_ request: URLRequest, userID: String?) async throws -> URLRequest {
@@ -90,7 +128,7 @@ final class APIClient: SyncAPI {
         return result
     }
     func barcode(_ code: String) async throws -> [SearchFood] {
-        guard let normalized = BarcodeScanner.normalize(code) else { throw APIError.response(400, "Enter an 8, 12, or 13 digit barcode.") }
+        guard let normalized = BarcodeScanner.normalize(code) else { throw APIError.response(400, String(localized: "Enter an 8, 12, or 13 digit barcode.")) }
         do {
             let result: SearchResponse = try await send(URLRequest(url: baseURL.appendingPathComponent("search/barcode/\(normalized)")))
             return result.foods.filter { $0.nutrition != nil }

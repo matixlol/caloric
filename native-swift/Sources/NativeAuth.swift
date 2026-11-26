@@ -66,7 +66,7 @@ struct KeychainAuthStorage: AuthCredentialStorage {
 }
 
 private struct AuthStorageError: LocalizedError {
-    var errorDescription: String? { "Could not securely save your sign-in. Please try again." }
+    var errorDescription: String? { String(localized: "Could not securely save your sign-in. Please try again.") }
 }
 
 @Observable @MainActor
@@ -91,7 +91,7 @@ final class NativeAuth {
                 credential = try JSONDecoder().decode(AuthCredential.self, from: data)
                 user = credential?.user
             }
-        } catch { self.error = "Could not restore your sign-in. Please sign in again." }
+        } catch { self.error = String(localized: "Could not restore your sign-in. Please sign in again.") }
     }
 
     static func makeSession() -> URLSession {
@@ -143,7 +143,7 @@ final class NativeAuth {
         struct LoginResponse: Decodable { var user: AuthUser }
         let result = try JSONDecoder().decode(LoginResponse.self, from: data)
         guard let cookie = AuthCookie.sessionCookie(from: response), !cookie.value.isEmpty else {
-            throw APIError.response(502, "Sign-in did not return a session. Please try again.")
+            throw APIError.response(502, String(localized: "Sign-in did not return a session. Please try again."))
         }
         try save(AuthCredential(user: result.user, cookie: cookie))
         generation += 1

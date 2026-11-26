@@ -109,9 +109,9 @@ final class AssistantDraft {
 
     func add(_ sources: [Source]) {
         let room = AssistantImageProcessor.maxAttachments - attachments.count - loading
-        guard room > 0 else { error = "You can attach up to \(AssistantImageProcessor.maxAttachments) photos per message."; return }
+        guard room > 0 else { error = String(localized: "You can attach up to \(AssistantImageProcessor.maxAttachments) photos per message."); return }
         let accepted = Array(sources.prefix(room))
-        error = sources.count > room ? "Only the first \(AssistantImageProcessor.maxAttachments) photos were attached." : nil
+        error = sources.count > room ? String(localized: "Only the first \(AssistantImageProcessor.maxAttachments) photos were attached.") : nil
         loading += accepted.count
         Task {
             var failed = false
@@ -128,7 +128,7 @@ final class AssistantDraft {
                 loading = max(0, loading - 1)
                 if let image { attachments.append(image) } else { failed = true }
             }
-            if failed { error = "A photo could not be read. Try another one." }
+            if failed { error = String(localized: "A photo could not be read. Try another one.") }
         }
     }
 }
@@ -234,7 +234,7 @@ private struct AssistantTitle: View {
 
 private struct AssistantHeaderButton: View {
     let symbol: String
-    let label: String
+    let label: LocalizedStringKey
     let identifier: String
     let action: () -> Void
     var body: some View {
@@ -379,7 +379,7 @@ private struct AssistantEmptyState: View {
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("ai-empty-state")
     }
-    private func shortcut(_ symbol: String, _ title: String, action: @escaping () -> Void) -> some View {
+    private func shortcut(_ symbol: String, _ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(title, systemImage: symbol).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.label)
                 .padding(.horizontal, 14).frame(height: 40)
@@ -525,7 +525,7 @@ private struct SearchResultsChip: View {
             Button { withAnimation(reduceMotion ? nil : .smooth(duration: 0.25)) { expanded.toggle() } } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "magnifyingglass").font(.system(size: 11, weight: .bold))
-                    (Text("Searched ") + Text(message.query ?? message.foods.first?.name ?? "foods").fontWeight(.semibold).foregroundColor(Theme.label))
+                    (Text("Searched ") + Text(message.query ?? message.foods.first?.name ?? String(localized: "foods")).fontWeight(.semibold).foregroundColor(Theme.label))
                         .lineLimit(1)
                     if !message.foods.isEmpty {
                         Text("\(message.foods.count)").font(.caption2.weight(.bold)).monospacedDigit()
@@ -536,8 +536,8 @@ private struct SearchResultsChip: View {
                     .padding(.horizontal, 12).padding(.vertical, 7)
                     .background(Color.primary.opacity(0.06), in: Capsule())
             }.buttonStyle(.plain).disabled(message.foods.isEmpty)
-                .accessibilityLabel("Searched for \(message.query ?? "foods"), \(message.foods.count) results")
-                .accessibilityHint(expanded ? "Hide search results" : "Show search results")
+                .accessibilityLabel("Searched for \(message.query ?? String(localized: "foods")), \(message.foods.count) results")
+                .accessibilityHint(expanded ? String(localized: "Hide search results") : String(localized: "Show search results"))
                 .accessibilityIdentifier("ai-search-chip")
             if expanded {
                 ScrollView(.horizontal) {

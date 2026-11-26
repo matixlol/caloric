@@ -40,7 +40,7 @@ struct AssistantApprovalCard: View {
         HStack(spacing: 8) {
             if pending.isEmpty {
                 let added = message.suggestions.filter { $0.output?.approved == true }.count
-                Label(added == 0 ? "Skipped" : added == 1 ? "Added 1 food" : "Added \(added) foods",
+                Label(added == 0 ? String(localized: "Skipped") : String(localized: "Added \(added) foods"),
                       systemImage: added == 0 ? "minus.circle.fill" : "checkmark.circle.fill")
                     .font(.subheadline.weight(.semibold)).foregroundStyle(added == 0 ? Color.secondary : Color.green)
                     .accessibilityIdentifier("ai-approval-status")
@@ -105,7 +105,7 @@ struct AssistantApprovalCard: View {
         if let output = suggestion.output {
             Image(systemName: output.approved ? "checkmark.circle.fill" : "minus.circle")
                 .font(.system(size: 22)).foregroundStyle(output.approved ? Color.green : Color.secondary)
-                .frame(width: 44, height: 44).accessibilityLabel(output.approved ? "Added" : "Skipped")
+                .frame(width: 44, height: 44).accessibilityLabel(output.approved ? String(localized: "Added") : String(localized: "Skipped"))
         } else {
             let on = !excluded.contains(suggestion.id)
             Button {
@@ -116,7 +116,7 @@ struct AssistantApprovalCard: View {
                     .font(.system(size: 22)).foregroundStyle(on ? Theme.tint : Color.secondary.opacity(0.6))
                     .frame(width: 44, height: 44).contentShape(Rectangle())
             }.buttonStyle(.plain).disabled(chat.streaming)
-                .accessibilityLabel("Include \(suggestion.food.name)").accessibilityValue(on ? "On" : "Off")
+                .accessibilityLabel("Include \(suggestion.food.name)").accessibilityValue(on ? String(localized: "On") : String(localized: "Off"))
                 .accessibilityAddTraits(on ? .isSelected : [])
                 .accessibilityIdentifier("ai-suggestion-toggle")
         }
@@ -128,10 +128,10 @@ struct AssistantApprovalCard: View {
             Button(action: skipAll) {
                 Text("Skip").font(.subheadline.weight(.semibold)).padding(.horizontal, 8).padding(.vertical, 2)
             }.nativeActionStyle().controlSize(.large).tint(.secondary).foregroundStyle(Theme.label)
-                .accessibilityLabel(pending.count == 1 ? "Skip this food" : "Skip all foods")
+                .accessibilityLabel(pending.count == 1 ? String(localized: "Skip this food") : String(localized: "Skip all foods"))
                 .accessibilityIdentifier("ai-skip-all")
             Button(action: addIncluded) {
-                Text(included.isEmpty ? "Add" : included.count == 1 && pending.count == 1 ? "Add · \(total.formatted()) kcal" : "Add \(included.count) · \(total.formatted()) kcal")
+                Text(included.isEmpty ? String(localized: "Add") : included.count == 1 && pending.count == 1 ? String(localized: "Add · \(total.formatted()) kcal") : String(localized: "Add \(included.count) · \(total.formatted()) kcal"))
                     .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 2)
                     .contentTransition(.numericText())
             }.nativeActionStyle(prominent: true).controlSize(.large).tint(Theme.tint).foregroundStyle(Theme.onTint)
@@ -153,7 +153,7 @@ struct AssistantApprovalCard: View {
             .accessibilityIdentifier("ai-portion-stepper")
     }
 
-    private func stepButton(_ symbol: String, label: String, disabled: Bool, action: @escaping () -> Void) -> some View {
+    private func stepButton(_ symbol: String, label: LocalizedStringKey, disabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol).font(.system(size: 12, weight: .bold)).frame(width: 34, height: 32)
                 .foregroundStyle(disabled ? Color.secondary : Theme.tint).contentShape(Rectangle())
@@ -161,7 +161,7 @@ struct AssistantApprovalCard: View {
             .buttonRepeatBehavior(.enabled)
     }
 
-    private func mealMenu(_ selected: Meal, label: String, select: @escaping (Meal) -> Void) -> some View {
+    private func mealMenu(_ selected: Meal, label: LocalizedStringKey, select: @escaping (Meal) -> Void) -> some View {
         Menu {
             Picker(label, selection: Binding(get: { selected }, set: select)) {
                 ForEach(Meal.allCases) { meal in Label(meal.label, systemImage: meal.symbol).tag(meal) }
@@ -173,7 +173,7 @@ struct AssistantApprovalCard: View {
                 Image(systemName: "chevron.up.chevron.down").font(.system(size: 9, weight: .bold)).foregroundStyle(.secondary)
             }.padding(.horizontal, 10).frame(height: 32).background(Theme.input, in: Capsule())
         }.disabled(chat.streaming)
-            .accessibilityLabel("\(label), \(selected.label)").accessibilityIdentifier("ai-meal-picker")
+            .accessibilityLabel(Text("\(Text(label)), \(selected.label)")).accessibilityIdentifier("ai-meal-picker")
     }
 
     private func setPortion(_ suggestion: FoodSuggestion, _ value: Double) {
@@ -208,9 +208,9 @@ private struct MacroLine: View {
     var body: some View {
         let n = nutrition?.multiplied(by: multiplier)
         HStack(spacing: 10) {
-            if let v = n?.protein { item("P", v, Theme.protein) }
-            if let v = n?.carbs { item("C", v, Theme.carbs) }
-            if let v = n?.fat { item("F", v, Theme.fat) }
+            if let v = n?.protein { item(String(localized: "macro.letter.protein", defaultValue: "P", comment: "One-letter abbreviation for protein"), v, Theme.protein) }
+            if let v = n?.carbs { item(String(localized: "macro.letter.carbs", defaultValue: "C", comment: "One-letter abbreviation for carbs"), v, Theme.carbs) }
+            if let v = n?.fat { item(String(localized: "macro.letter.fat", defaultValue: "F", comment: "One-letter abbreviation for fat"), v, Theme.fat) }
         }.accessibilityElement(children: .combine)
     }
     private func item(_ letter: String, _ value: Double, _ color: Color) -> some View {

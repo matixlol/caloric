@@ -86,13 +86,13 @@ struct NativeFoodList: UIViewRepresentable {
             cell.isAccessibilityElement = !dragging
             cell.accessibilityElementsHidden = dragging
             cell.accessibilityTraits = .button
-            cell.accessibilityLabel = "Edit \(row.data.foodName)"
-            cell.accessibilityValue = "\(row.data.meta), \(Int(((row.data.nutrition?.calories ?? 0) * row.data.portion).rounded())) calories"
+            cell.accessibilityLabel = String(localized: "Edit \(row.data.displayName)")
+            cell.accessibilityValue = String(localized: "\(row.data.meta), \(Int(((row.data.nutrition?.calories ?? 0) * row.data.portion).rounded())) calories")
             cell.accessibilityIdentifier = "diary-row-\(parent.meal.rawValue)-\(row.data.foodName)"
-            cell.accessibilityCustomActions = [UIAccessibilityCustomAction(name: "Delete") { [weak self] _ in
+            cell.accessibilityCustomActions = [UIAccessibilityCustomAction(name: String(localized: "Delete")) { [weak self] _ in
                 self?.parent.delete(row.id); return true
             }] + Meal.allCases.filter { $0 != parent.meal }.map { destination in
-                UIAccessibilityCustomAction(name: "Move to \(destination.label)") { [weak self] _ in
+                UIAccessibilityCustomAction(name: String(localized: "Move to \(destination.label)")) { [weak self] _ in
                     self?.parent.move(row.id, destination); return true
                 }
             }

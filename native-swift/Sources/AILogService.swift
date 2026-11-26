@@ -130,7 +130,7 @@ final class AILogService {
             operationID = nil; releaseSendGrace()
             task?.cancel(); task = nil; timeoutTask = nil
             activeTurnID = nil; streaming = false
-            error = "The AI response took too long. Please try again."
+            error = String(localized: "The AI response took too long. Please try again.")
         }
         return id
     }
@@ -193,7 +193,7 @@ final class AILogService {
                 // message (and its recording) so the failure is visible and retryable.
                 if acknowledgedMessageID != draft.messageID, accountID == activeAccount, messages.contains(where: { $0.id == draft.messageID }) {
                     unsent = draft
-                    if error == nil { error = "Your message wasn't sent." }
+                    if error == nil { error = String(localized: "Your message wasn't sent.") }
                 } else if let audio { try? FileManager.default.removeItem(at: audio) }
                 finishOperation(operation)
             }
@@ -226,7 +226,7 @@ final class AILogService {
                 try await consumeWithResume(original: request, userMessageID: message.id, account: activeAccount, operation: operation)
             } catch is CancellationError { }
             catch {
-                if !Task.isCancelled, accountID == activeAccount, operationID == operation { activeTurnID = nil; self.error = "Could not complete the AI request. \(error.localizedDescription)" }
+                if !Task.isCancelled, accountID == activeAccount, operationID == operation { activeTurnID = nil; self.error = String(localized: "Could not complete the AI request. \(error.localizedDescription)") }
             }
         }
     }
@@ -247,7 +247,7 @@ final class AILogService {
             if let text = payload.resolvedUserMessage, let i = messages.firstIndex(where: { $0.id == userMessageID }) {
                 messages[i].text = text
             }
-        case "error": throw APIError.response(500, payload.message ?? payload.error ?? "AI request failed")
+        case "error": throw APIError.response(500, payload.message ?? payload.error ?? String(localized: "AI request failed"))
         default: break
         }
         if let seq = payload.seq { appliedSequence = seq }
@@ -337,7 +337,7 @@ final class AILogService {
             }
             do { try await consumeWithResume(original: nil, userMessageID: userMessageID, account: account, operation: operation) }
             catch is CancellationError { }
-            catch { if !Task.isCancelled, accountID == account, operationID == operation { activeTurnID = nil; self.error = "Could not restore the AI response. \(error.localizedDescription)" } }
+            catch { if !Task.isCancelled, accountID == account, operationID == operation { activeTurnID = nil; self.error = String(localized: "Could not restore the AI response. \(error.localizedDescription)") } }
         }
     }
     /// Sends a message the server never acknowledged again, replacing its failed bubble.
@@ -378,7 +378,7 @@ final class AILogService {
             suggestion.output = ApprovalOutput(approved: approved, reason: approved ? nil : "User rejected this suggestion.")
             messages[m].suggestions[s] = suggestion
             return true
-        } catch { self.error = "Could not save the food. \(error.localizedDescription)"; return false }
+        } catch { self.error = String(localized: "Could not save the food. \(error.localizedDescription)"); return false }
     }
     #if DEBUG
     /// UI-test fixture hook: show a conversation as if a turn were still streaming.
@@ -387,18 +387,18 @@ final class AILogService {
     /// A short description of what the assistant is doing for the latest user message.
     var activity: String? { Self.activity(messages: messages, streaming: streaming, writingID: activeAssistantID) }
     static func activity(messages: [ChatMessage], streaming: Bool, writingID: String? = nil) -> String? {
-        guard streaming, let user = messages.lastIndex(where: { $0.role == "user" }) else { return streaming ? "Thinking…" : nil }
+        guard streaming, let user = messages.lastIndex(where: { $0.role == "user" }) else { return streaming ? String(localized: "Thinking…") : nil }
         let replies = messages[(user + 1)...]
         guard let last = replies.last else {
             let message = messages[user]
-            if message.kind == "audio" { return "Listening to your note…" }
-            if !message.images.isEmpty { return message.images.count == 1 ? "Looking at your photo…" : "Looking at your photos…" }
-            return "Thinking…"
+            if message.kind == "audio" { return String(localized: "Listening to your note…") }
+            if !message.images.isEmpty { return message.images.count == 1 ? String(localized: "Looking at your photo…") : String(localized: "Looking at your photos…") }
+            return String(localized: "Thinking…")
         }
         switch last.kind {
-        case "search": return "Searching for “\(last.query ?? last.foods.first?.name ?? "foods")”…"
-        case "text": return last.role == "assistant" && last.id == writingID ? nil : "Thinking…"
-        default: return "Thinking…"
+        case "search": return String(localized: "Searching for “\(last.query ?? last.foods.first?.name ?? String(localized: "foods"))”…")
+        case "text": return last.role == "assistant" && last.id == writingID ? nil : String(localized: "Thinking…")
+        default: return String(localized: "Thinking…")
         }
     }
 }

@@ -11,7 +11,7 @@ struct VoiceComposer<Leading: View, Accessory: View>: View {
     /// Pending attachments allow sending without text (next assistant only).
     var hasAttachments = false
     var sendEnabled = true
-    var placeholder = "Message the food assistant"
+    var placeholder: LocalizedStringKey = "Message the food assistant"
     /// When set, the field is a button that opens the full assistant instead of taking text in place.
     var openField: (() -> Void)? = nil
     @ViewBuilder var leading: () -> Leading
@@ -89,7 +89,7 @@ struct VoiceComposer<Leading: View, Accessory: View>: View {
                             .opacity(reduceMotion ? 1 : 0.55 + 0.45 * abs(sin(context.date.timeIntervalSinceReferenceDate * 3)))
                     }.frame(width: 8, height: 8).accessibilityHidden(true)
                 }
-                Text(!voice.recording ? "Preparing microphone…" : cancelling ? "Cancelling" : locked ? "Recording locked" : "Recording")
+                Text(!voice.recording ? String(localized: "Preparing microphone…") : cancelling ? String(localized: "Cancelling") : locked ? String(localized: "Recording locked") : String(localized: "Recording"))
                     .font(.system(size: 12, weight: .semibold)).lineLimit(1)
                 Spacer(minLength: 0)
                 RecordingDuration(voice: voice)
@@ -155,7 +155,7 @@ struct VoiceComposer<Leading: View, Accessory: View>: View {
             }.opacity(disabled ? 0.5 : 1)
     }
 
-    private func actionButton(_ image: String, label: String, color: Color, glassID: String = "composer-action", action: @escaping () -> Void) -> some View {
+    private func actionButton(_ image: String, label: LocalizedStringKey, color: Color, glassID: String = "composer-action", action: @escaping () -> Void) -> some View {
         Button(action: action) { Image(systemName: image).font(.system(size: 20, weight: .semibold)).foregroundStyle(Theme.onTint).frame(width: 24, height: 24) }
             .nativeActionStyle(prominent: true, shape: .circle).controlSize(.large).tint(color)
             .glassIdentity(glassID, in: glassNamespace).accessibilityLabel(label)
@@ -164,7 +164,7 @@ struct VoiceComposer<Leading: View, Accessory: View>: View {
 
     private func fieldButton(_ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(hasText ? input : placeholder).font(.body).lineLimit(1)
+            (hasText ? Text(verbatim: input) : Text(placeholder)).font(.body).lineLimit(1)
                 .foregroundStyle(hasText ? Theme.label : Color.secondary.opacity(0.8))
                 .frame(maxWidth: .infinity, minHeight: 24, alignment: .leading)
                 .padding(.horizontal, 18).padding(.vertical, 12)
@@ -173,7 +173,7 @@ struct VoiceComposer<Leading: View, Accessory: View>: View {
             .caloricGlass(in: RoundedRectangle(cornerRadius: 26), interactive: true)
             .glassIdentity("composer", in: glassNamespace)
             .disabled(disabled && !hasText)
-            .accessibilityLabel(hasText ? "Draft: \(input)" : placeholder).accessibilityHint("Opens the food assistant")
+            .accessibilityLabel(hasText ? Text("Draft: \(input)") : Text(placeholder)).accessibilityHint("Opens the food assistant")
             .accessibilityIdentifier("ai-composer")
     }
 

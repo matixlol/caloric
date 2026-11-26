@@ -7,94 +7,99 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		00D2523AEDF5604B302C93E0 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFB903E38A9B8BCA01DE3744 /* Models.swift */; };
-		00FA9ADBAB7977E4A46AF606 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 39111765FDF1210F78AF8252 /* Foundation.framework */; };
-		06905D11BAE2CCD603138F7D /* HoldFocusOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF8256D2EE025E2D49F8E5CC /* HoldFocusOverlay.swift */; };
-		0BBAE26E7F28FD81719DDFCE /* SyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90BFB9BCF83A90C729D94DB9 /* SyncTests.swift */; };
-		0D42264315E13D0CF76E6E7F /* FeatureParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04194E1B0F2AEB3AB2CBC039 /* FeatureParityTests.swift */; };
-		0F116EB4E572CCC63DC9685D /* LocalPerformanceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB5C6D81FF0759F8EDC5960B /* LocalPerformanceUITests.swift */; };
-		125ACCDCBFE89FE97BC13730 /* BrandPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 465B5DFF9DAF50E3D1E5E481 /* BrandPalette.swift */; };
-		19A342667CD0ADE8B1C8B79C /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = E73F12791124EE9030DF5A5F /* WidgetSnapshot.swift */; };
-		207620429610609A3DAA39BE /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C95F7298E13496E920C7C2D /* SignInView.swift */; };
-		2A655C155B54EC25DADFCE1E /* NativeFoodList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F0F736D1E22D23A1E8C5A03 /* NativeFoodList.swift */; };
-		385ED3413E4EB43316FCEBFB /* CaloricWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAF9A76F46F3FF5E37A8C258 /* CaloricWidget.swift */; };
-		3B37704F4A3995F2B2DA7A2E /* SiriIntentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62943FA61AF496A10CC5E86D /* SiriIntentTests.swift */; };
-		3F7786AD35BABADDA99BE037 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8789FFF77B7C1733102DDEEA /* Assets.xcassets */; };
-		4D736F613563D7C08706D1D8 /* FriendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D26CB88622D78E40823C6C /* FriendsView.swift */; };
-		6297E2C41902EFE4A176FECE /* AssistantAttachments.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1238A17D1410765E3FACF99D /* AssistantAttachments.swift */; };
-		67268E0BD503B05DD399C980 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27543379C9319692BA5E3AD1 /* APIClient.swift */; };
-		679C83F504CD069EBADDAAF9 /* AILogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62692B09846DE3CF5632AD4F /* AILogTests.swift */; };
-		67D4CBBB4D6D3743D3DA2BF0 /* BarcodeScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 971F10539DC46AAE232FFFBC /* BarcodeScanner.swift */; };
-		685A4E674A8583A63030B025 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 39111765FDF1210F78AF8252 /* Foundation.framework */; };
-		7CA9C6D458F6069566A5C3DB /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 39111765FDF1210F78AF8252 /* Foundation.framework */; };
-		7E8D9FCE2C339204E825C5CA /* VoiceRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0661D3ADD9E577FAF40E56DB /* VoiceRecorder.swift */; };
-		7F94980BBF3865C47397442B /* RecipeEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4316A61606ACB524A52A7767 /* RecipeEditorView.swift */; };
-		813DF60D7B7356CD734C4242 /* SocialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E384A78D98B735AC77F803F /* SocialStore.swift */; };
-		81E849AF5BF9386736AD45D7 /* AuthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F5D1CACE8B606877006B23 /* AuthTests.swift */; };
-		909B48934A8AF9165CA0369F /* FoodSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37DFDE5F5D5B7902DEBEDE5B /* FoodSearchView.swift */; };
-		90A557949C9A4E4C8A71D087 /* NativeAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9969B1AF668257ECA1E3BEA5 /* NativeAuth.swift */; };
-		92FB41DB9B73F53A353CAF6B /* SiriIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD829D8C2819C95910C9549B /* SiriIntents.swift */; };
-		997C105985D4D47E19E0A129 /* EntryDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 177601A43563E147D248F52B /* EntryDetailsView.swift */; };
-		9A884AF82704763C114EB007 /* AssistantApprovalCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBBD172F8462A9F741215501 /* AssistantApprovalCard.swift */; };
-		9B1AA70E0DFEECB76F04906A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 907CC54A0C2CCA9A7DEF3977 /* SettingsView.swift */; };
-		A4638B10D571F2F37613392A /* DiaryDragGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ECC2A28B1F14C6E642554FC /* DiaryDragGesture.swift */; };
-		ACCBFBFFF3DB6BD234AC4C40 /* CloudBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35398B47AAAA66DBC937070E /* CloudBackup.swift */; };
-		AD10A25D0BCE2ED734464433 /* AssistantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4503324E659E426F3784438 /* AssistantView.swift */; };
-		ADA312610DBF1CED0B84686A /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCF7D50414DA99CB808E485B /* TodayView.swift */; };
-		B281FBBFF6E3F146A091C9D2 /* BrandPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 465B5DFF9DAF50E3D1E5E481 /* BrandPalette.swift */; };
-		C01F39FA512916A136A88528 /* CaloricWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 67D3E8DFAEF2BC43DA321888 /* CaloricWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		C034ACA0037EE204910046D6 /* AILogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C907B2087B153750D4E3436E /* AILogService.swift */; };
-		C1B1C59C80588149099FD673 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E434163667E6E34B5C8BF031 /* PrivacyInfo.xcprivacy */; };
-		C91243D029A91454C6162C1A /* libsqlite3.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 85743E8D0A515D0441FA3387 /* libsqlite3.dylib */; };
-		CC11424EDC3B69137E79C350 /* CaloricSwiftApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA34AE73F94A49047225F40E /* CaloricSwiftApp.swift */; };
-		CC133CE2748B44F03F6A39EC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 39111765FDF1210F78AF8252 /* Foundation.framework */; };
-		CDF6824383CE55C9BCD662C6 /* PortionControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89AF9CC513D9214787D652C3 /* PortionControl.swift */; };
-		D0EB75345496F9D3C4C8479F /* MealAddControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15E0E8FC09EBF24919421ED7 /* MealAddControl.swift */; };
-		D133EEDF52336C493258B837 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B62DD272A40851E92C767C92 /* Theme.swift */; };
-		D3CD92A71CC1383AFA36EEC9 /* AILogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 292024AB1A01792336AFA6CB /* AILogView.swift */; };
-		D724C170677B378CB7F8212E /* VoiceTouchControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAF872D3843F82EAFD980EA3 /* VoiceTouchControl.swift */; };
-		D8E4DA089C9527202A64E010 /* LiveSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B482B2B44BC0C7206961F7F /* LiveSyncTests.swift */; };
-		E0F77FC148F686BD0AFD410B /* PerformanceLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 895DA8B6017D492893721872 /* PerformanceLog.swift */; };
-		EB021CD58A67FA1606113BD8 /* CaloricSwiftUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B825971B4FA4F6F0CA40DF36 /* CaloricSwiftUITests.swift */; };
-		ECBD649EE252276C621C335E /* QuickAddFields.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87A6B96721594B00FE8EC8F4 /* QuickAddFields.swift */; };
-		F1C11CB13C7F80FF3DCA8364 /* CaloricSwiftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F22B8ECE2C14E28B988A56FB /* CaloricSwiftTests.swift */; };
-		F2742FC2CC226430E2E4BE1C /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B75276D2972BCCC27DB49DA9 /* AppStore.swift */; };
-		FBB80070431DE2D7FF33E38D /* VoiceComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ADC693D3954ED726F7DCD72 /* VoiceComposer.swift */; };
-		FDC7F22D1C0FDE7C4D6D8528 /* SQLiteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51D5C40B48D94BD5527FAA10 /* SQLiteStore.swift */; };
+		056F24B923D5FBF2597F0A70 /* SiriIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BC769CBA2628C0243A4B0FE /* SiriIntents.swift */; };
+		0FC78ABDE639B3E1C74109DE /* AssistantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FBF789742D07DB4D7AC5574 /* AssistantView.swift */; };
+		1CD42DFBC4FE603501B9B259 /* CaloricSwiftApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6994B6BEF1E7561B9A33C1C /* CaloricSwiftApp.swift */; };
+		1FDA6463A26197F78113C808 /* SocialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E572671290D6059D2F5EEF8D /* SocialStore.swift */; };
+		20C5B870AB5D7287544D36E7 /* FriendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287111850021B86A5BDEC112 /* FriendsView.swift */; };
+		29221320C8546FA69D0194A5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3289B7443199264091DFAEC9 /* PrivacyInfo.xcprivacy */; };
+		2B10BFE455E251664A36CF13 /* AILogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54D7C3B0354BAB616C36BE33 /* AILogService.swift */; };
+		2E866E5ED99ECBE7E2ED9500 /* VoiceRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = D08E9D47EC12411A3085F5D8 /* VoiceRecorder.swift */; };
+		385804FA817737A0321DF318 /* BrandPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA031007B75888C3C283B696 /* BrandPalette.swift */; };
+		3D4AAF8C4AF40B8F2B8ED59E /* NativeAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = E62E34D3DD2BDD39CE9701F1 /* NativeAuth.swift */; };
+		4534F62A124DA84494A830C1 /* SyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C88084EC4389C1A013D99802 /* SyncTests.swift */; };
+		4565C69D161B40568B4681D8 /* CaloricWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AE3AA1140365CF018B3CF87 /* CaloricWidget.swift */; };
+		492DBA6483F0B7390FE69419 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7B464BBEEC162ED0745532C1 /* Assets.xcassets */; };
+		50253DECC7978999FA07E4F0 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4520ACB53C60BF9A4E8DA5DD /* InfoPlist.xcstrings */; };
+		50EB2857507ECD13A81764BA /* RecipeEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A552C8B42E575EA59F4B91D1 /* RecipeEditorView.swift */; };
+		5503E5079A6E5FA06408E604 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E53E0BDC66380EFAC1178CAF /* Foundation.framework */; };
+		5646F8A84637E205EC901260 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 0B8F1C8E1BFCE7731272F826 /* Localizable.xcstrings */; };
+		5A5E908445EA2FF7C0C54D1E /* CloudBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0D15EC76964C6CF2FC9FFAA /* CloudBackup.swift */; };
+		60C700D72F5832481D7CA3F3 /* DiaryDragGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7345914068D6D3D01E2BA2A1 /* DiaryDragGesture.swift */; };
+		65446E5647457F2FDF4751F0 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B419232678836EB51122F061 /* TodayView.swift */; };
+		67F8DB12AE1BCC8D3567694D /* VoiceComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99418187C70434B111AA0650 /* VoiceComposer.swift */; };
+		7838167922D5B827BF83695F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E53E0BDC66380EFAC1178CAF /* Foundation.framework */; };
+		7917A3952061A5A669CAF23A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81AD118B1F4CAACD5D7D11BC /* Theme.swift */; };
+		7C52D966BD59AF0C3DCC158F /* MealAddControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D7682CA3D7FBF8266E7A08 /* MealAddControl.swift */; };
+		7F36862FCD693CA75B2C974D /* EntryDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8730EC6EBB7A063526057457 /* EntryDetailsView.swift */; };
+		7FC0EFE27F398850A3AECBC2 /* AssistantAttachments.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5A5C95B49A52C383DF4A45 /* AssistantAttachments.swift */; };
+		82903F6AE75BCBF2B8C5FE0F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E53E0BDC66380EFAC1178CAF /* Foundation.framework */; };
+		8E06D9BB4A6907A5D922061E /* BrandPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA031007B75888C3C283B696 /* BrandPalette.swift */; };
+		9CA9CF2255DF80B0CFBF2457 /* HoldFocusOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44632C16F46ACEF2F1C796DE /* HoldFocusOverlay.swift */; };
+		9D3261E494656178E85F7C35 /* BarcodeScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F2E9BD9504368A0DEC7FC31 /* BarcodeScanner.swift */; };
+		A5FC60D32FBFAB0777FE4BB9 /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77270AA67C3584126C706E94 /* LocalizationTests.swift */; };
+		A61EC5A15547BBE3613199BF /* AuthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78A7141CC5817C4FCE42FBEF /* AuthTests.swift */; };
+		AE9278652934062894E33598 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 7CD68AFEA838AC70CDFB84D9 /* Localizable.xcstrings */; };
+		B2ECF24AFA35768BF552C366 /* NativeFoodList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06AD60D4D23D7B5DB0A50E53 /* NativeFoodList.swift */; };
+		B3D0C00E07743363AA654F77 /* QuickAddFields.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89D60FB9FAA021CAE0B2040B /* QuickAddFields.swift */; };
+		B9F06F511699EABA2E34325A /* AILogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D74CB81FD2848CE539695F /* AILogView.swift */; };
+		BAB3A15DA76C86249EF1D691 /* libsqlite3.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 41E5364466F450A6C1FFDAF0 /* libsqlite3.dylib */; };
+		BBCF9F5F7481DC01DC780F41 /* CaloricWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 96D33F6E0633866BBF6D5AFA /* CaloricWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BBD546F00E7661BE1185727B /* CaloricSwiftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 911A47ED82A42D7E5B8A4954 /* CaloricSwiftTests.swift */; };
+		C09D88073B4D1E2977C7016B /* AILogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1485A71CE1596F33AD3E027 /* AILogTests.swift */; };
+		C0A6FDB0284186813E1D6C36 /* SQLiteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73191394DF406C8BCFC090FB /* SQLiteStore.swift */; };
+		C0AB89DE6376C37A29348DC9 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E53E0BDC66380EFAC1178CAF /* Foundation.framework */; };
+		C4944646CCEC53741D112002 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 657BF690CAE5ACE6C615CA13 /* SettingsView.swift */; };
+		CE2785B6A2BA7089600909AD /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 58E19763C917461990BC3199 /* AppShortcuts.xcstrings */; };
+		CFDA329E1952A2662D63A977 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ED3224CFFE2E7E1F60A26 /* SignInView.swift */; };
+		D1356588EDAF294724E01561 /* FoodSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33AA6ED872AD8A78A8F651BB /* FoodSearchView.swift */; };
+		D37B7DBA5DB20F5ED928B901 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16511AF53C1A3D700E183439 /* AppStore.swift */; };
+		E54EEC9D32E1BC77B3CEA7C5 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9008BF99F6BF2458644DA927 /* APIClient.swift */; };
+		EB490DA62FF553C2EDE94681 /* VoiceTouchControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = E064E1F17D33AEC152C7B525 /* VoiceTouchControl.swift */; };
+		ECC98308BACE2F90C5636B3B /* SiriIntentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 896AA90D77731E1E70CB4793 /* SiriIntentTests.swift */; };
+		EE9BC15C3BB0F3E5CD9033EF /* LiveSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28176CB87D344BABAFCF3A89 /* LiveSyncTests.swift */; };
+		F44B00E6615364E63B99711A /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD1BAEC4311FF47EE3C00DA4 /* Models.swift */; };
+		F9F975225C274A16B6FE3BF1 /* CaloricSwiftUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE8EFE990D0CC716906BF087 /* CaloricSwiftUITests.swift */; };
+		FE280D2435819B27C71DBE88 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = C246DE9E0AFE5B48F376BA9E /* WidgetSnapshot.swift */; };
+		FE3E0D2D469557F57365EC9F /* PortionControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0EB3B001FFD486E0371D8B4 /* PortionControl.swift */; };
+		FE8B8ADCFC7F8BDF48D10679 /* LocalPerformanceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3B8604C037F0D5BE890FD33 /* LocalPerformanceUITests.swift */; };
+		FEF9BAAC74478D7ECC1AEF7E /* AssistantApprovalCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6D3B1553B360ED7CF2EF3A /* AssistantApprovalCard.swift */; };
+		FF086D251504EFB491C2C33F /* PerformanceLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ADFCD2DC6736D75E1B8247F /* PerformanceLog.swift */; };
+		FF29AE22D113E850D32FE838 /* FeatureParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390AB5FED6F2C90215160B92 /* FeatureParityTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		2231BB7D283A9C4C9948A0E3 /* PBXContainerItemProxy */ = {
+		6C1D9F33356739B99C17A513 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 14644A9D4319422359EDC0A7 /* Project object */;
+			containerPortal = 4B06920A7811969013167A1C /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 96165E250EC823E24514DB65;
+			remoteGlobalIDString = FB0F4E39134D4409099BA705;
 			remoteInfo = CaloricWidget;
 		};
-		4711C57358E6B13646299ED7 /* PBXContainerItemProxy */ = {
+		BAC9B8D58DC522348801B57E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 14644A9D4319422359EDC0A7 /* Project object */;
+			containerPortal = 4B06920A7811969013167A1C /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 97D88A4E4A3A438D81E016B1;
+			remoteGlobalIDString = FF9D3F9C9226B476F26E2A5D;
 			remoteInfo = CaloricSwift;
 		};
-		B02E6232AF1EE93DB1B59C73 /* PBXContainerItemProxy */ = {
+		CE7CB4C649371D925B1E369C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 14644A9D4319422359EDC0A7 /* Project object */;
+			containerPortal = 4B06920A7811969013167A1C /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 97D88A4E4A3A438D81E016B1;
+			remoteGlobalIDString = FF9D3F9C9226B476F26E2A5D;
 			remoteInfo = CaloricSwift;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		763E727F77C9685994526C10 /* Embed App Extensions */ = {
+		B04662FB36C0EE4BE35D7AA4 /* Embed App Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				C01F39FA512916A136A88528 /* CaloricWidget.appex in Embed App Extensions */,
+				BBCF9F5F7481DC01DC780F41 /* CaloricWidget.appex in Embed App Extensions */,
 			);
 			name = "Embed App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -102,255 +107,301 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		04194E1B0F2AEB3AB2CBC039 /* FeatureParityTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FeatureParityTests.swift; sourceTree = "<group>"; };
-		0661D3ADD9E577FAF40E56DB /* VoiceRecorder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VoiceRecorder.swift; sourceTree = "<group>"; };
-		0B863213556C30803B389431 /* Default.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Default.xcconfig; sourceTree = "<group>"; };
-		113E2A49FE0F00879FAD638F /* CaloricSwift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CaloricSwift.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		1238A17D1410765E3FACF99D /* AssistantAttachments.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AssistantAttachments.swift; sourceTree = "<group>"; };
-		15E0E8FC09EBF24919421ED7 /* MealAddControl.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MealAddControl.swift; sourceTree = "<group>"; };
-		177601A43563E147D248F52B /* EntryDetailsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EntryDetailsView.swift; sourceTree = "<group>"; };
-		1B482B2B44BC0C7206961F7F /* LiveSyncTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveSyncTests.swift; sourceTree = "<group>"; };
-		1ECC2A28B1F14C6E642554FC /* DiaryDragGesture.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DiaryDragGesture.swift; sourceTree = "<group>"; };
-		2163D46D9DD3D140A70B8459 /* CaloricSwift.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = CaloricSwift.entitlements; sourceTree = "<group>"; };
-		26D26CB88622D78E40823C6C /* FriendsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FriendsView.swift; sourceTree = "<group>"; };
-		27543379C9319692BA5E3AD1 /* APIClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
-		292024AB1A01792336AFA6CB /* AILogView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AILogView.swift; sourceTree = "<group>"; };
-		35398B47AAAA66DBC937070E /* CloudBackup.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CloudBackup.swift; sourceTree = "<group>"; };
-		37DFDE5F5D5B7902DEBEDE5B /* FoodSearchView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FoodSearchView.swift; sourceTree = "<group>"; };
-		39111765FDF1210F78AF8252 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		4316A61606ACB524A52A7767 /* RecipeEditorView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecipeEditorView.swift; sourceTree = "<group>"; };
-		465B5DFF9DAF50E3D1E5E481 /* BrandPalette.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BrandPalette.swift; sourceTree = "<group>"; };
-		4F0F736D1E22D23A1E8C5A03 /* NativeFoodList.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NativeFoodList.swift; sourceTree = "<group>"; };
-		51D5C40B48D94BD5527FAA10 /* SQLiteStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SQLiteStore.swift; sourceTree = "<group>"; };
-		5E384A78D98B735AC77F803F /* SocialStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SocialStore.swift; sourceTree = "<group>"; };
-		62692B09846DE3CF5632AD4F /* AILogTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AILogTests.swift; sourceTree = "<group>"; };
-		62943FA61AF496A10CC5E86D /* SiriIntentTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SiriIntentTests.swift; sourceTree = "<group>"; };
-		67D3E8DFAEF2BC43DA321888 /* CaloricWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CaloricWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		6ADC693D3954ED726F7DCD72 /* VoiceComposer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VoiceComposer.swift; sourceTree = "<group>"; };
-		6B6900C0AB33159BC390476D /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		78D5AA0E53A1FC5B2052796D /* CaloricSwiftUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CaloricSwiftUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		7C95F7298E13496E920C7C2D /* SignInView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
-		85743E8D0A515D0441FA3387 /* libsqlite3.dylib */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = "compiled.mach-o.dylib"; name = libsqlite3.dylib; path = usr/lib/libsqlite3.dylib; sourceTree = SDKROOT; };
-		8789FFF77B7C1733102DDEEA /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		87A6B96721594B00FE8EC8F4 /* QuickAddFields.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QuickAddFields.swift; sourceTree = "<group>"; };
-		87F5D1CACE8B606877006B23 /* AuthTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AuthTests.swift; sourceTree = "<group>"; };
-		895DA8B6017D492893721872 /* PerformanceLog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PerformanceLog.swift; sourceTree = "<group>"; };
-		89AF9CC513D9214787D652C3 /* PortionControl.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PortionControl.swift; sourceTree = "<group>"; };
-		907CC54A0C2CCA9A7DEF3977 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		90BFB9BCF83A90C729D94DB9 /* SyncTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncTests.swift; sourceTree = "<group>"; };
-		971F10539DC46AAE232FFFBC /* BarcodeScanner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BarcodeScanner.swift; sourceTree = "<group>"; };
-		9969B1AF668257ECA1E3BEA5 /* NativeAuth.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NativeAuth.swift; sourceTree = "<group>"; };
-		9BE684AC8A1ED3FEAE837C3E /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A18EF1AE3BACEB1F0DEC98B7 /* CaloricSwiftTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CaloricSwiftTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		AF8256D2EE025E2D49F8E5CC /* HoldFocusOverlay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HoldFocusOverlay.swift; sourceTree = "<group>"; };
-		B4503324E659E426F3784438 /* AssistantView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AssistantView.swift; sourceTree = "<group>"; };
-		B62DD272A40851E92C767C92 /* Theme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
-		B75276D2972BCCC27DB49DA9 /* AppStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
-		B825971B4FA4F6F0CA40DF36 /* CaloricSwiftUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaloricSwiftUITests.swift; sourceTree = "<group>"; };
-		BAF9A76F46F3FF5E37A8C258 /* CaloricWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaloricWidget.swift; sourceTree = "<group>"; };
-		BD829D8C2819C95910C9549B /* SiriIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SiriIntents.swift; sourceTree = "<group>"; };
-		C907B2087B153750D4E3436E /* AILogService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AILogService.swift; sourceTree = "<group>"; };
-		CC32A8063FB3F9D16E6D6D09 /* CaloricWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = CaloricWidget.entitlements; sourceTree = "<group>"; };
-		DB5C6D81FF0759F8EDC5960B /* LocalPerformanceUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LocalPerformanceUITests.swift; sourceTree = "<group>"; };
-		DBBD172F8462A9F741215501 /* AssistantApprovalCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AssistantApprovalCard.swift; sourceTree = "<group>"; };
-		DCF7D50414DA99CB808E485B /* TodayView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
-		E434163667E6E34B5C8BF031 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		E73F12791124EE9030DF5A5F /* WidgetSnapshot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
-		EA34AE73F94A49047225F40E /* CaloricSwiftApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaloricSwiftApp.swift; sourceTree = "<group>"; };
-		EAF872D3843F82EAFD980EA3 /* VoiceTouchControl.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VoiceTouchControl.swift; sourceTree = "<group>"; };
-		EFB903E38A9B8BCA01DE3744 /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
-		F22B8ECE2C14E28B988A56FB /* CaloricSwiftTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaloricSwiftTests.swift; sourceTree = "<group>"; };
+		06AD60D4D23D7B5DB0A50E53 /* NativeFoodList.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NativeFoodList.swift; sourceTree = "<group>"; };
+		0766EA5C433A86B14EE3F0D7 /* CaloricSwiftUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CaloricSwiftUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0B8F1C8E1BFCE7731272F826 /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		16511AF53C1A3D700E183439 /* AppStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		28176CB87D344BABAFCF3A89 /* LiveSyncTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveSyncTests.swift; sourceTree = "<group>"; };
+		287111850021B86A5BDEC112 /* FriendsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FriendsView.swift; sourceTree = "<group>"; };
+		298ED3224CFFE2E7E1F60A26 /* SignInView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
+		3289B7443199264091DFAEC9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		33AA6ED872AD8A78A8F651BB /* FoodSearchView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FoodSearchView.swift; sourceTree = "<group>"; };
+		35FC4AA27ACE20F5BEF3FB1A /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		390AB5FED6F2C90215160B92 /* FeatureParityTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FeatureParityTests.swift; sourceTree = "<group>"; };
+		3FBF789742D07DB4D7AC5574 /* AssistantView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AssistantView.swift; sourceTree = "<group>"; };
+		41E5364466F450A6C1FFDAF0 /* libsqlite3.dylib */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = "compiled.mach-o.dylib"; name = libsqlite3.dylib; path = usr/lib/libsqlite3.dylib; sourceTree = SDKROOT; };
+		44632C16F46ACEF2F1C796DE /* HoldFocusOverlay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HoldFocusOverlay.swift; sourceTree = "<group>"; };
+		4520ACB53C60BF9A4E8DA5DD /* InfoPlist.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		51DEC0E813B15EB13AF1B716 /* CaloricWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = CaloricWidget.entitlements; sourceTree = "<group>"; };
+		54D7C3B0354BAB616C36BE33 /* AILogService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AILogService.swift; sourceTree = "<group>"; };
+		54F19E55BE0D214366296FBA /* CaloricSwift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CaloricSwift.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5767A6F37E22BEEF2EC03079 /* CaloricSwiftTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CaloricSwiftTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		58E19763C917461990BC3199 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		5BC769CBA2628C0243A4B0FE /* SiriIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SiriIntents.swift; sourceTree = "<group>"; };
+		657BF690CAE5ACE6C615CA13 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		6ADFCD2DC6736D75E1B8247F /* PerformanceLog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PerformanceLog.swift; sourceTree = "<group>"; };
+		6AE3AA1140365CF018B3CF87 /* CaloricWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaloricWidget.swift; sourceTree = "<group>"; };
+		71D7682CA3D7FBF8266E7A08 /* MealAddControl.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MealAddControl.swift; sourceTree = "<group>"; };
+		73191394DF406C8BCFC090FB /* SQLiteStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SQLiteStore.swift; sourceTree = "<group>"; };
+		7345914068D6D3D01E2BA2A1 /* DiaryDragGesture.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DiaryDragGesture.swift; sourceTree = "<group>"; };
+		77270AA67C3584126C706E94 /* LocalizationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
+		78A7141CC5817C4FCE42FBEF /* AuthTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AuthTests.swift; sourceTree = "<group>"; };
+		7B464BBEEC162ED0745532C1 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7CD68AFEA838AC70CDFB84D9 /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		81AD118B1F4CAACD5D7D11BC /* Theme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		8730EC6EBB7A063526057457 /* EntryDetailsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EntryDetailsView.swift; sourceTree = "<group>"; };
+		896AA90D77731E1E70CB4793 /* SiriIntentTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SiriIntentTests.swift; sourceTree = "<group>"; };
+		897635713ACB0208084F4131 /* Default.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Default.xcconfig; sourceTree = "<group>"; };
+		89D60FB9FAA021CAE0B2040B /* QuickAddFields.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QuickAddFields.swift; sourceTree = "<group>"; };
+		8A5A5C95B49A52C383DF4A45 /* AssistantAttachments.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AssistantAttachments.swift; sourceTree = "<group>"; };
+		9008BF99F6BF2458644DA927 /* APIClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		911A47ED82A42D7E5B8A4954 /* CaloricSwiftTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaloricSwiftTests.swift; sourceTree = "<group>"; };
+		9385FBD17AB9B5ADBC42846B /* CaloricSwift.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = CaloricSwift.entitlements; sourceTree = "<group>"; };
+		96D33F6E0633866BBF6D5AFA /* CaloricWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CaloricWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		99418187C70434B111AA0650 /* VoiceComposer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VoiceComposer.swift; sourceTree = "<group>"; };
+		9F2E9BD9504368A0DEC7FC31 /* BarcodeScanner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BarcodeScanner.swift; sourceTree = "<group>"; };
+		A552C8B42E575EA59F4B91D1 /* RecipeEditorView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecipeEditorView.swift; sourceTree = "<group>"; };
+		AE8EFE990D0CC716906BF087 /* CaloricSwiftUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaloricSwiftUITests.swift; sourceTree = "<group>"; };
+		B0D15EC76964C6CF2FC9FFAA /* CloudBackup.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CloudBackup.swift; sourceTree = "<group>"; };
+		B419232678836EB51122F061 /* TodayView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		BB6D3B1553B360ED7CF2EF3A /* AssistantApprovalCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AssistantApprovalCard.swift; sourceTree = "<group>"; };
+		C0EB3B001FFD486E0371D8B4 /* PortionControl.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PortionControl.swift; sourceTree = "<group>"; };
+		C1485A71CE1596F33AD3E027 /* AILogTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AILogTests.swift; sourceTree = "<group>"; };
+		C246DE9E0AFE5B48F376BA9E /* WidgetSnapshot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
+		C88084EC4389C1A013D99802 /* SyncTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncTests.swift; sourceTree = "<group>"; };
+		CD1BAEC4311FF47EE3C00DA4 /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		D08E9D47EC12411A3085F5D8 /* VoiceRecorder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VoiceRecorder.swift; sourceTree = "<group>"; };
+		DA031007B75888C3C283B696 /* BrandPalette.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BrandPalette.swift; sourceTree = "<group>"; };
+		DB38B96627DAA3F05831FA77 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E064E1F17D33AEC152C7B525 /* VoiceTouchControl.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VoiceTouchControl.swift; sourceTree = "<group>"; };
+		E3B8604C037F0D5BE890FD33 /* LocalPerformanceUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LocalPerformanceUITests.swift; sourceTree = "<group>"; };
+		E53E0BDC66380EFAC1178CAF /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		E572671290D6059D2F5EEF8D /* SocialStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SocialStore.swift; sourceTree = "<group>"; };
+		E5D74CB81FD2848CE539695F /* AILogView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AILogView.swift; sourceTree = "<group>"; };
+		E62E34D3DD2BDD39CE9701F1 /* NativeAuth.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NativeAuth.swift; sourceTree = "<group>"; };
+		F6994B6BEF1E7561B9A33C1C /* CaloricSwiftApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaloricSwiftApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		14AF89A44FBEE026ED81CEB7 /* Frameworks */ = {
+		4F66AA0F21F370F649398FFB /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				00FA9ADBAB7977E4A46AF606 /* Foundation.framework in Frameworks */,
+				C0AB89DE6376C37A29348DC9 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		5F4E4B88138C081FF798A6D4 /* Frameworks */ = {
+		8308B82C17815448F5B02096 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7CA9C6D458F6069566A5C3DB /* Foundation.framework in Frameworks */,
+				7838167922D5B827BF83695F /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		8A0B329A1ECF4B41AF2FAA64 /* Frameworks */ = {
+		C181D59EFCE9DB0290E361F3 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CC133CE2748B44F03F6A39EC /* Foundation.framework in Frameworks */,
+				5503E5079A6E5FA06408E604 /* Foundation.framework in Frameworks */,
+				BAB3A15DA76C86249EF1D691 /* libsqlite3.dylib in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D73FD9BEC58EB9A4B1A50B7C /* Frameworks */ = {
+		F0299BD2D068E4601E870FE6 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				685A4E674A8583A63030B025 /* Foundation.framework in Frameworks */,
-				C91243D029A91454C6162C1A /* libsqlite3.dylib in Frameworks */,
+				82903F6AE75BCBF2B8C5FE0F /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		0355460C6307B8BC1E5DFA5E /* Resources */ = {
+		230667E1D6E0123DD1201B39 = {
 			isa = PBXGroup;
 			children = (
-				8789FFF77B7C1733102DDEEA /* Assets.xcassets */,
-				2163D46D9DD3D140A70B8459 /* CaloricSwift.entitlements */,
-				9BE684AC8A1ED3FEAE837C3E /* Info.plist */,
-				E434163667E6E34B5C8BF031 /* PrivacyInfo.xcprivacy */,
+				8CFDA97F6833A9D4BB1229E1 /* Products */,
+				5389C1CEA5E9452DB53FEBE3 /* Frameworks */,
+				31B25E39EC393B9C30B3F611 /* Sources */,
+				27DA255EE69793C754C2A870 /* Resources */,
+				810DF509345903C26233C83B /* Config */,
+				94C2850092017AA59427D5D9 /* Widget */,
+				5E8356AFB7A9AEC52ACA2EB5 /* Tests */,
+				A3FD6E4A831CA3F365F33DFC /* UITests */,
+			);
+			sourceTree = "<group>";
+		};
+		27DA255EE69793C754C2A870 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				58E19763C917461990BC3199 /* AppShortcuts.xcstrings */,
+				7B464BBEEC162ED0745532C1 /* Assets.xcassets */,
+				9385FBD17AB9B5ADBC42846B /* CaloricSwift.entitlements */,
+				35FC4AA27ACE20F5BEF3FB1A /* Info.plist */,
+				4520ACB53C60BF9A4E8DA5DD /* InfoPlist.xcstrings */,
+				0B8F1C8E1BFCE7731272F826 /* Localizable.xcstrings */,
+				3289B7443199264091DFAEC9 /* PrivacyInfo.xcprivacy */,
 			);
 			name = Resources;
 			path = Resources;
 			sourceTree = "<group>";
 		};
-		0CAD8C5F324D4960CA22B314 /* UITests */ = {
+		31B25E39EC393B9C30B3F611 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				B825971B4FA4F6F0CA40DF36 /* CaloricSwiftUITests.swift */,
-				DB5C6D81FF0759F8EDC5960B /* LocalPerformanceUITests.swift */,
-			);
-			name = UITests;
-			path = UITests;
-			sourceTree = "<group>";
-		};
-		2D44E86A6563DADA22887DE6 /* Widget */ = {
-			isa = PBXGroup;
-			children = (
-				BAF9A76F46F3FF5E37A8C258 /* CaloricWidget.swift */,
-				6B6900C0AB33159BC390476D /* Info.plist */,
-				CC32A8063FB3F9D16E6D6D09 /* CaloricWidget.entitlements */,
-			);
-			name = Widget;
-			path = Widget;
-			sourceTree = "<group>";
-		};
-		2D9A35E5AC4F46F217B2D8ED /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				413303C68C9B18584CACFCB0 /* iOS */,
-				85743E8D0A515D0441FA3387 /* libsqlite3.dylib */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		413303C68C9B18584CACFCB0 /* iOS */ = {
-			isa = PBXGroup;
-			children = (
-				39111765FDF1210F78AF8252 /* Foundation.framework */,
-			);
-			name = iOS;
-			sourceTree = "<group>";
-		};
-		4C0E2B265FE1935423E8150D = {
-			isa = PBXGroup;
-			children = (
-				C8D0C239A9BA1C0389ED5F21 /* Products */,
-				2D9A35E5AC4F46F217B2D8ED /* Frameworks */,
-				FDEA1ED5266B33BA1D7122A2 /* Sources */,
-				0355460C6307B8BC1E5DFA5E /* Resources */,
-				8C38795DE45E43B22DEA0B96 /* Config */,
-				2D44E86A6563DADA22887DE6 /* Widget */,
-				56B973A016A5DD52C4AECF15 /* Tests */,
-				0CAD8C5F324D4960CA22B314 /* UITests */,
-			);
-			sourceTree = "<group>";
-		};
-		56B973A016A5DD52C4AECF15 /* Tests */ = {
-			isa = PBXGroup;
-			children = (
-				62692B09846DE3CF5632AD4F /* AILogTests.swift */,
-				87F5D1CACE8B606877006B23 /* AuthTests.swift */,
-				F22B8ECE2C14E28B988A56FB /* CaloricSwiftTests.swift */,
-				04194E1B0F2AEB3AB2CBC039 /* FeatureParityTests.swift */,
-				1B482B2B44BC0C7206961F7F /* LiveSyncTests.swift */,
-				62943FA61AF496A10CC5E86D /* SiriIntentTests.swift */,
-				90BFB9BCF83A90C729D94DB9 /* SyncTests.swift */,
-			);
-			name = Tests;
-			path = Tests;
-			sourceTree = "<group>";
-		};
-		8C38795DE45E43B22DEA0B96 /* Config */ = {
-			isa = PBXGroup;
-			children = (
-				0B863213556C30803B389431 /* Default.xcconfig */,
-			);
-			name = Config;
-			path = Config;
-			sourceTree = "<group>";
-		};
-		C8D0C239A9BA1C0389ED5F21 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				113E2A49FE0F00879FAD638F /* CaloricSwift.app */,
-				67D3E8DFAEF2BC43DA321888 /* CaloricWidget.appex */,
-				A18EF1AE3BACEB1F0DEC98B7 /* CaloricSwiftTests.xctest */,
-				78D5AA0E53A1FC5B2052796D /* CaloricSwiftUITests.xctest */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		FDEA1ED5266B33BA1D7122A2 /* Sources */ = {
-			isa = PBXGroup;
-			children = (
-				C907B2087B153750D4E3436E /* AILogService.swift */,
-				292024AB1A01792336AFA6CB /* AILogView.swift */,
-				27543379C9319692BA5E3AD1 /* APIClient.swift */,
-				B75276D2972BCCC27DB49DA9 /* AppStore.swift */,
-				DBBD172F8462A9F741215501 /* AssistantApprovalCard.swift */,
-				1238A17D1410765E3FACF99D /* AssistantAttachments.swift */,
-				B4503324E659E426F3784438 /* AssistantView.swift */,
-				971F10539DC46AAE232FFFBC /* BarcodeScanner.swift */,
-				465B5DFF9DAF50E3D1E5E481 /* BrandPalette.swift */,
-				EA34AE73F94A49047225F40E /* CaloricSwiftApp.swift */,
-				35398B47AAAA66DBC937070E /* CloudBackup.swift */,
-				1ECC2A28B1F14C6E642554FC /* DiaryDragGesture.swift */,
-				177601A43563E147D248F52B /* EntryDetailsView.swift */,
-				37DFDE5F5D5B7902DEBEDE5B /* FoodSearchView.swift */,
-				26D26CB88622D78E40823C6C /* FriendsView.swift */,
-				AF8256D2EE025E2D49F8E5CC /* HoldFocusOverlay.swift */,
-				15E0E8FC09EBF24919421ED7 /* MealAddControl.swift */,
-				EFB903E38A9B8BCA01DE3744 /* Models.swift */,
-				9969B1AF668257ECA1E3BEA5 /* NativeAuth.swift */,
-				4F0F736D1E22D23A1E8C5A03 /* NativeFoodList.swift */,
-				895DA8B6017D492893721872 /* PerformanceLog.swift */,
-				89AF9CC513D9214787D652C3 /* PortionControl.swift */,
-				87A6B96721594B00FE8EC8F4 /* QuickAddFields.swift */,
-				4316A61606ACB524A52A7767 /* RecipeEditorView.swift */,
-				51D5C40B48D94BD5527FAA10 /* SQLiteStore.swift */,
-				907CC54A0C2CCA9A7DEF3977 /* SettingsView.swift */,
-				7C95F7298E13496E920C7C2D /* SignInView.swift */,
-				BD829D8C2819C95910C9549B /* SiriIntents.swift */,
-				5E384A78D98B735AC77F803F /* SocialStore.swift */,
-				B62DD272A40851E92C767C92 /* Theme.swift */,
-				DCF7D50414DA99CB808E485B /* TodayView.swift */,
-				6ADC693D3954ED726F7DCD72 /* VoiceComposer.swift */,
-				0661D3ADD9E577FAF40E56DB /* VoiceRecorder.swift */,
-				EAF872D3843F82EAFD980EA3 /* VoiceTouchControl.swift */,
-				E73F12791124EE9030DF5A5F /* WidgetSnapshot.swift */,
+				54D7C3B0354BAB616C36BE33 /* AILogService.swift */,
+				E5D74CB81FD2848CE539695F /* AILogView.swift */,
+				9008BF99F6BF2458644DA927 /* APIClient.swift */,
+				16511AF53C1A3D700E183439 /* AppStore.swift */,
+				BB6D3B1553B360ED7CF2EF3A /* AssistantApprovalCard.swift */,
+				8A5A5C95B49A52C383DF4A45 /* AssistantAttachments.swift */,
+				3FBF789742D07DB4D7AC5574 /* AssistantView.swift */,
+				9F2E9BD9504368A0DEC7FC31 /* BarcodeScanner.swift */,
+				DA031007B75888C3C283B696 /* BrandPalette.swift */,
+				F6994B6BEF1E7561B9A33C1C /* CaloricSwiftApp.swift */,
+				B0D15EC76964C6CF2FC9FFAA /* CloudBackup.swift */,
+				7345914068D6D3D01E2BA2A1 /* DiaryDragGesture.swift */,
+				8730EC6EBB7A063526057457 /* EntryDetailsView.swift */,
+				33AA6ED872AD8A78A8F651BB /* FoodSearchView.swift */,
+				287111850021B86A5BDEC112 /* FriendsView.swift */,
+				44632C16F46ACEF2F1C796DE /* HoldFocusOverlay.swift */,
+				71D7682CA3D7FBF8266E7A08 /* MealAddControl.swift */,
+				CD1BAEC4311FF47EE3C00DA4 /* Models.swift */,
+				E62E34D3DD2BDD39CE9701F1 /* NativeAuth.swift */,
+				06AD60D4D23D7B5DB0A50E53 /* NativeFoodList.swift */,
+				6ADFCD2DC6736D75E1B8247F /* PerformanceLog.swift */,
+				C0EB3B001FFD486E0371D8B4 /* PortionControl.swift */,
+				89D60FB9FAA021CAE0B2040B /* QuickAddFields.swift */,
+				A552C8B42E575EA59F4B91D1 /* RecipeEditorView.swift */,
+				73191394DF406C8BCFC090FB /* SQLiteStore.swift */,
+				657BF690CAE5ACE6C615CA13 /* SettingsView.swift */,
+				298ED3224CFFE2E7E1F60A26 /* SignInView.swift */,
+				5BC769CBA2628C0243A4B0FE /* SiriIntents.swift */,
+				E572671290D6059D2F5EEF8D /* SocialStore.swift */,
+				81AD118B1F4CAACD5D7D11BC /* Theme.swift */,
+				B419232678836EB51122F061 /* TodayView.swift */,
+				99418187C70434B111AA0650 /* VoiceComposer.swift */,
+				D08E9D47EC12411A3085F5D8 /* VoiceRecorder.swift */,
+				E064E1F17D33AEC152C7B525 /* VoiceTouchControl.swift */,
+				C246DE9E0AFE5B48F376BA9E /* WidgetSnapshot.swift */,
 			);
 			name = Sources;
 			path = Sources;
 			sourceTree = "<group>";
 		};
+		5389C1CEA5E9452DB53FEBE3 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				94BFEE6DE86143C4B5D45112 /* iOS */,
+				41E5364466F450A6C1FFDAF0 /* libsqlite3.dylib */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		5E8356AFB7A9AEC52ACA2EB5 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				C1485A71CE1596F33AD3E027 /* AILogTests.swift */,
+				78A7141CC5817C4FCE42FBEF /* AuthTests.swift */,
+				911A47ED82A42D7E5B8A4954 /* CaloricSwiftTests.swift */,
+				390AB5FED6F2C90215160B92 /* FeatureParityTests.swift */,
+				28176CB87D344BABAFCF3A89 /* LiveSyncTests.swift */,
+				77270AA67C3584126C706E94 /* LocalizationTests.swift */,
+				896AA90D77731E1E70CB4793 /* SiriIntentTests.swift */,
+				C88084EC4389C1A013D99802 /* SyncTests.swift */,
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		810DF509345903C26233C83B /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				897635713ACB0208084F4131 /* Default.xcconfig */,
+			);
+			name = Config;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		8CFDA97F6833A9D4BB1229E1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				54F19E55BE0D214366296FBA /* CaloricSwift.app */,
+				96D33F6E0633866BBF6D5AFA /* CaloricWidget.appex */,
+				5767A6F37E22BEEF2EC03079 /* CaloricSwiftTests.xctest */,
+				0766EA5C433A86B14EE3F0D7 /* CaloricSwiftUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		94BFEE6DE86143C4B5D45112 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				E53E0BDC66380EFAC1178CAF /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		94C2850092017AA59427D5D9 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				6AE3AA1140365CF018B3CF87 /* CaloricWidget.swift */,
+				DB38B96627DAA3F05831FA77 /* Info.plist */,
+				7CD68AFEA838AC70CDFB84D9 /* Localizable.xcstrings */,
+				51DEC0E813B15EB13AF1B716 /* CaloricWidget.entitlements */,
+			);
+			name = Widget;
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		A3FD6E4A831CA3F365F33DFC /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				AE8EFE990D0CC716906BF087 /* CaloricSwiftUITests.swift */,
+				E3B8604C037F0D5BE890FD33 /* LocalPerformanceUITests.swift */,
+			);
+			name = UITests;
+			path = UITests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		96165E250EC823E24514DB65 /* CaloricWidget */ = {
+		C091D193BE0B7C72DB739B96 /* CaloricSwiftTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 3412865D7C5743D387360B32 /* Build configuration list for PBXNativeTarget "CaloricWidget" */;
+			buildConfigurationList = AF4844DA63206EC6A36DAA5E /* Build configuration list for PBXNativeTarget "CaloricSwiftTests" */;
 			buildPhases = (
-				139B674D14FCB2AEE5D8BAD5 /* Sources */,
-				8A0B329A1ECF4B41AF2FAA64 /* Frameworks */,
-				DBEB2B01442D776D48834555 /* Resources */,
+				6A195519122CF2085550C5CD /* Sources */,
+				4F66AA0F21F370F649398FFB /* Frameworks */,
+				8FBEB14AC58C5CD3933588EC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3B119D99153E77E91FCF7CDF /* PBXTargetDependency */,
+			);
+			name = CaloricSwiftTests;
+			productName = CaloricSwiftTests;
+			productReference = 5767A6F37E22BEEF2EC03079 /* CaloricSwiftTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DB08811C29C273D5FB9D9917 /* CaloricSwiftUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7B220172337BF38C32C9F110 /* Build configuration list for PBXNativeTarget "CaloricSwiftUITests" */;
+			buildPhases = (
+				6A6300FC0A009231E8408476 /* Sources */,
+				8308B82C17815448F5B02096 /* Frameworks */,
+				004D303B93C99B94F4559C3A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D92AB19F29147BB3D52711D5 /* PBXTargetDependency */,
+			);
+			name = CaloricSwiftUITests;
+			productName = CaloricSwiftUITests;
+			productReference = 0766EA5C433A86B14EE3F0D7 /* CaloricSwiftUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		FB0F4E39134D4409099BA705 /* CaloricWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2D7F5112343F8E28FB023A13 /* Build configuration list for PBXNativeTarget "CaloricWidget" */;
+			buildPhases = (
+				F5B1D3FC254856F3DAE6A2E1 /* Sources */,
+				F0299BD2D068E4601E870FE6 /* Frameworks */,
+				AE3A87D82EA5F80E2385C7AD /* Resources */,
 			);
 			buildRules = (
 			);
@@ -358,229 +409,258 @@
 			);
 			name = CaloricWidget;
 			productName = CaloricWidget;
-			productReference = 67D3E8DFAEF2BC43DA321888 /* CaloricWidget.appex */;
+			productReference = 96D33F6E0633866BBF6D5AFA /* CaloricWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		97D88A4E4A3A438D81E016B1 /* CaloricSwift */ = {
+		FF9D3F9C9226B476F26E2A5D /* CaloricSwift */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 84556BA6E13A7A32DBE82B5B /* Build configuration list for PBXNativeTarget "CaloricSwift" */;
+			buildConfigurationList = D9216C4CEB6FB99A30BBDA78 /* Build configuration list for PBXNativeTarget "CaloricSwift" */;
 			buildPhases = (
-				8A7A2E71382769BF577E620F /* Sources */,
-				D73FD9BEC58EB9A4B1A50B7C /* Frameworks */,
-				C00FED72B0909499147B2A23 /* Resources */,
-				763E727F77C9685994526C10 /* Embed App Extensions */,
+				2575AEACA1B93127A17C2135 /* Sources */,
+				C181D59EFCE9DB0290E361F3 /* Frameworks */,
+				515E3ECC3621EABEB93E5800 /* Resources */,
+				B04662FB36C0EE4BE35D7AA4 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				5D2BA1B778190430B2F45808 /* PBXTargetDependency */,
+				09717F6BD0C96B9D60E4A4DB /* PBXTargetDependency */,
 			);
 			name = CaloricSwift;
 			productName = CaloricSwift;
-			productReference = 113E2A49FE0F00879FAD638F /* CaloricSwift.app */;
+			productReference = 54F19E55BE0D214366296FBA /* CaloricSwift.app */;
 			productType = "com.apple.product-type.application";
-		};
-		A8E10EB556C5907824C0E152 /* CaloricSwiftUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 65FF2552417C4DA3BF1456E2 /* Build configuration list for PBXNativeTarget "CaloricSwiftUITests" */;
-			buildPhases = (
-				4A18058A739C1D9EC33F044D /* Sources */,
-				5F4E4B88138C081FF798A6D4 /* Frameworks */,
-				BA5F6D98B37384A4691023D8 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				4023853595EABF6F01E97125 /* PBXTargetDependency */,
-			);
-			name = CaloricSwiftUITests;
-			productName = CaloricSwiftUITests;
-			productReference = 78D5AA0E53A1FC5B2052796D /* CaloricSwiftUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
-		BFB5FF0440F0B3A02CD10D47 /* CaloricSwiftTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 7B3D3568E0E32AD06CE41372 /* Build configuration list for PBXNativeTarget "CaloricSwiftTests" */;
-			buildPhases = (
-				3C9AA26397D18CC3BFF90BA1 /* Sources */,
-				14AF89A44FBEE026ED81CEB7 /* Frameworks */,
-				7D59B8893F3682EC79F23BED /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				C0E6597C1696212512BCF9A2 /* PBXTargetDependency */,
-			);
-			name = CaloricSwiftTests;
-			productName = CaloricSwiftTests;
-			productReference = A18EF1AE3BACEB1F0DEC98B7 /* CaloricSwiftTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		14644A9D4319422359EDC0A7 /* Project object */ = {
+		4B06920A7811969013167A1C /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 2660;
 			};
-			buildConfigurationList = 2DFE97E91A3228501949F3CA /* Build configuration list for PBXProject "CaloricSwift" */;
+			buildConfigurationList = 7D429FA367B9ED8D2407C2F1 /* Build configuration list for PBXProject "CaloricSwift" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
+				es,
+				"es-AR",
 			);
-			mainGroup = 4C0E2B265FE1935423E8150D;
+			mainGroup = 230667E1D6E0123DD1201B39;
 			minimizedProjectReferenceProxies = 0;
 			preferredProjectObjectVersion = 100;
-			productRefGroup = C8D0C239A9BA1C0389ED5F21 /* Products */;
+			productRefGroup = 8CFDA97F6833A9D4BB1229E1 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				97D88A4E4A3A438D81E016B1 /* CaloricSwift */,
-				96165E250EC823E24514DB65 /* CaloricWidget */,
-				BFB5FF0440F0B3A02CD10D47 /* CaloricSwiftTests */,
-				A8E10EB556C5907824C0E152 /* CaloricSwiftUITests */,
+				FF9D3F9C9226B476F26E2A5D /* CaloricSwift */,
+				FB0F4E39134D4409099BA705 /* CaloricWidget */,
+				C091D193BE0B7C72DB739B96 /* CaloricSwiftTests */,
+				DB08811C29C273D5FB9D9917 /* CaloricSwiftUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		7D59B8893F3682EC79F23BED /* Resources */ = {
+		004D303B93C99B94F4559C3A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		BA5F6D98B37384A4691023D8 /* Resources */ = {
+		515E3ECC3621EABEB93E5800 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CE2785B6A2BA7089600909AD /* AppShortcuts.xcstrings in Resources */,
+				492DBA6483F0B7390FE69419 /* Assets.xcassets in Resources */,
+				50253DECC7978999FA07E4F0 /* InfoPlist.xcstrings in Resources */,
+				5646F8A84637E205EC901260 /* Localizable.xcstrings in Resources */,
+				29221320C8546FA69D0194A5 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8FBEB14AC58C5CD3933588EC /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		C00FED72B0909499147B2A23 /* Resources */ = {
+		AE3A87D82EA5F80E2385C7AD /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3F7786AD35BABADDA99BE037 /* Assets.xcassets in Resources */,
-				C1B1C59C80588149099FD673 /* PrivacyInfo.xcprivacy in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		DBEB2B01442D776D48834555 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+				AE9278652934062894E33598 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		139B674D14FCB2AEE5D8BAD5 /* Sources */ = {
+		2575AEACA1B93127A17C2135 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				385ED3413E4EB43316FCEBFB /* CaloricWidget.swift in Sources */,
-				B281FBBFF6E3F146A091C9D2 /* BrandPalette.swift in Sources */,
+				2B10BFE455E251664A36CF13 /* AILogService.swift in Sources */,
+				B9F06F511699EABA2E34325A /* AILogView.swift in Sources */,
+				E54EEC9D32E1BC77B3CEA7C5 /* APIClient.swift in Sources */,
+				D37B7DBA5DB20F5ED928B901 /* AppStore.swift in Sources */,
+				FEF9BAAC74478D7ECC1AEF7E /* AssistantApprovalCard.swift in Sources */,
+				7FC0EFE27F398850A3AECBC2 /* AssistantAttachments.swift in Sources */,
+				0FC78ABDE639B3E1C74109DE /* AssistantView.swift in Sources */,
+				9D3261E494656178E85F7C35 /* BarcodeScanner.swift in Sources */,
+				8E06D9BB4A6907A5D922061E /* BrandPalette.swift in Sources */,
+				1CD42DFBC4FE603501B9B259 /* CaloricSwiftApp.swift in Sources */,
+				5A5E908445EA2FF7C0C54D1E /* CloudBackup.swift in Sources */,
+				60C700D72F5832481D7CA3F3 /* DiaryDragGesture.swift in Sources */,
+				7F36862FCD693CA75B2C974D /* EntryDetailsView.swift in Sources */,
+				D1356588EDAF294724E01561 /* FoodSearchView.swift in Sources */,
+				20C5B870AB5D7287544D36E7 /* FriendsView.swift in Sources */,
+				9CA9CF2255DF80B0CFBF2457 /* HoldFocusOverlay.swift in Sources */,
+				7C52D966BD59AF0C3DCC158F /* MealAddControl.swift in Sources */,
+				F44B00E6615364E63B99711A /* Models.swift in Sources */,
+				3D4AAF8C4AF40B8F2B8ED59E /* NativeAuth.swift in Sources */,
+				B2ECF24AFA35768BF552C366 /* NativeFoodList.swift in Sources */,
+				FF086D251504EFB491C2C33F /* PerformanceLog.swift in Sources */,
+				FE3E0D2D469557F57365EC9F /* PortionControl.swift in Sources */,
+				B3D0C00E07743363AA654F77 /* QuickAddFields.swift in Sources */,
+				50EB2857507ECD13A81764BA /* RecipeEditorView.swift in Sources */,
+				C0A6FDB0284186813E1D6C36 /* SQLiteStore.swift in Sources */,
+				C4944646CCEC53741D112002 /* SettingsView.swift in Sources */,
+				CFDA329E1952A2662D63A977 /* SignInView.swift in Sources */,
+				056F24B923D5FBF2597F0A70 /* SiriIntents.swift in Sources */,
+				1FDA6463A26197F78113C808 /* SocialStore.swift in Sources */,
+				7917A3952061A5A669CAF23A /* Theme.swift in Sources */,
+				65446E5647457F2FDF4751F0 /* TodayView.swift in Sources */,
+				67F8DB12AE1BCC8D3567694D /* VoiceComposer.swift in Sources */,
+				2E866E5ED99ECBE7E2ED9500 /* VoiceRecorder.swift in Sources */,
+				EB490DA62FF553C2EDE94681 /* VoiceTouchControl.swift in Sources */,
+				FE280D2435819B27C71DBE88 /* WidgetSnapshot.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		3C9AA26397D18CC3BFF90BA1 /* Sources */ = {
+		6A195519122CF2085550C5CD /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				679C83F504CD069EBADDAAF9 /* AILogTests.swift in Sources */,
-				81E849AF5BF9386736AD45D7 /* AuthTests.swift in Sources */,
-				F1C11CB13C7F80FF3DCA8364 /* CaloricSwiftTests.swift in Sources */,
-				0D42264315E13D0CF76E6E7F /* FeatureParityTests.swift in Sources */,
-				D8E4DA089C9527202A64E010 /* LiveSyncTests.swift in Sources */,
-				3B37704F4A3995F2B2DA7A2E /* SiriIntentTests.swift in Sources */,
-				0BBAE26E7F28FD81719DDFCE /* SyncTests.swift in Sources */,
+				C09D88073B4D1E2977C7016B /* AILogTests.swift in Sources */,
+				A61EC5A15547BBE3613199BF /* AuthTests.swift in Sources */,
+				BBD546F00E7661BE1185727B /* CaloricSwiftTests.swift in Sources */,
+				FF29AE22D113E850D32FE838 /* FeatureParityTests.swift in Sources */,
+				EE9BC15C3BB0F3E5CD9033EF /* LiveSyncTests.swift in Sources */,
+				A5FC60D32FBFAB0777FE4BB9 /* LocalizationTests.swift in Sources */,
+				ECC98308BACE2F90C5636B3B /* SiriIntentTests.swift in Sources */,
+				4534F62A124DA84494A830C1 /* SyncTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4A18058A739C1D9EC33F044D /* Sources */ = {
+		6A6300FC0A009231E8408476 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				EB021CD58A67FA1606113BD8 /* CaloricSwiftUITests.swift in Sources */,
-				0F116EB4E572CCC63DC9685D /* LocalPerformanceUITests.swift in Sources */,
+				F9F975225C274A16B6FE3BF1 /* CaloricSwiftUITests.swift in Sources */,
+				FE8B8ADCFC7F8BDF48D10679 /* LocalPerformanceUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		8A7A2E71382769BF577E620F /* Sources */ = {
+		F5B1D3FC254856F3DAE6A2E1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C034ACA0037EE204910046D6 /* AILogService.swift in Sources */,
-				D3CD92A71CC1383AFA36EEC9 /* AILogView.swift in Sources */,
-				67268E0BD503B05DD399C980 /* APIClient.swift in Sources */,
-				F2742FC2CC226430E2E4BE1C /* AppStore.swift in Sources */,
-				9A884AF82704763C114EB007 /* AssistantApprovalCard.swift in Sources */,
-				6297E2C41902EFE4A176FECE /* AssistantAttachments.swift in Sources */,
-				AD10A25D0BCE2ED734464433 /* AssistantView.swift in Sources */,
-				67D4CBBB4D6D3743D3DA2BF0 /* BarcodeScanner.swift in Sources */,
-				125ACCDCBFE89FE97BC13730 /* BrandPalette.swift in Sources */,
-				CC11424EDC3B69137E79C350 /* CaloricSwiftApp.swift in Sources */,
-				ACCBFBFFF3DB6BD234AC4C40 /* CloudBackup.swift in Sources */,
-				A4638B10D571F2F37613392A /* DiaryDragGesture.swift in Sources */,
-				997C105985D4D47E19E0A129 /* EntryDetailsView.swift in Sources */,
-				909B48934A8AF9165CA0369F /* FoodSearchView.swift in Sources */,
-				4D736F613563D7C08706D1D8 /* FriendsView.swift in Sources */,
-				06905D11BAE2CCD603138F7D /* HoldFocusOverlay.swift in Sources */,
-				D0EB75345496F9D3C4C8479F /* MealAddControl.swift in Sources */,
-				00D2523AEDF5604B302C93E0 /* Models.swift in Sources */,
-				90A557949C9A4E4C8A71D087 /* NativeAuth.swift in Sources */,
-				2A655C155B54EC25DADFCE1E /* NativeFoodList.swift in Sources */,
-				E0F77FC148F686BD0AFD410B /* PerformanceLog.swift in Sources */,
-				CDF6824383CE55C9BCD662C6 /* PortionControl.swift in Sources */,
-				ECBD649EE252276C621C335E /* QuickAddFields.swift in Sources */,
-				7F94980BBF3865C47397442B /* RecipeEditorView.swift in Sources */,
-				FDC7F22D1C0FDE7C4D6D8528 /* SQLiteStore.swift in Sources */,
-				9B1AA70E0DFEECB76F04906A /* SettingsView.swift in Sources */,
-				207620429610609A3DAA39BE /* SignInView.swift in Sources */,
-				92FB41DB9B73F53A353CAF6B /* SiriIntents.swift in Sources */,
-				813DF60D7B7356CD734C4242 /* SocialStore.swift in Sources */,
-				D133EEDF52336C493258B837 /* Theme.swift in Sources */,
-				ADA312610DBF1CED0B84686A /* TodayView.swift in Sources */,
-				FBB80070431DE2D7FF33E38D /* VoiceComposer.swift in Sources */,
-				7E8D9FCE2C339204E825C5CA /* VoiceRecorder.swift in Sources */,
-				D724C170677B378CB7F8212E /* VoiceTouchControl.swift in Sources */,
-				19A342667CD0ADE8B1C8B79C /* WidgetSnapshot.swift in Sources */,
+				4565C69D161B40568B4681D8 /* CaloricWidget.swift in Sources */,
+				385804FA817737A0321DF318 /* BrandPalette.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		4023853595EABF6F01E97125 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = CaloricSwift;
-			target = 97D88A4E4A3A438D81E016B1 /* CaloricSwift */;
-			targetProxy = B02E6232AF1EE93DB1B59C73 /* PBXContainerItemProxy */;
-		};
-		5D2BA1B778190430B2F45808 /* PBXTargetDependency */ = {
+		09717F6BD0C96B9D60E4A4DB /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = CaloricWidget;
-			target = 96165E250EC823E24514DB65 /* CaloricWidget */;
-			targetProxy = 2231BB7D283A9C4C9948A0E3 /* PBXContainerItemProxy */;
+			target = FB0F4E39134D4409099BA705 /* CaloricWidget */;
+			targetProxy = 6C1D9F33356739B99C17A513 /* PBXContainerItemProxy */;
 		};
-		C0E6597C1696212512BCF9A2 /* PBXTargetDependency */ = {
+		3B119D99153E77E91FCF7CDF /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = CaloricSwift;
-			target = 97D88A4E4A3A438D81E016B1 /* CaloricSwift */;
-			targetProxy = 4711C57358E6B13646299ED7 /* PBXContainerItemProxy */;
+			target = FF9D3F9C9226B476F26E2A5D /* CaloricSwift */;
+			targetProxy = CE7CB4C649371D925B1E369C /* PBXContainerItemProxy */;
+		};
+		D92AB19F29147BB3D52711D5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = CaloricSwift;
+			target = FF9D3F9C9226B476F26E2A5D /* CaloricSwift */;
+			targetProxy = BAC9B8D58DC522348801B57E /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		3AED2C28BD40254602C21177 /* Release */ = {
+		2DE271015350BBA4A2D98721 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 897635713ACB0208084F4131 /* Default.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Resources/CaloricSwift.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "$(CALORIC_SIGNING_IDENTITY)";
+				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_STYLE[sdk=iphoneos*]" = Manual;
+				CURRENT_PROJECT_VERSION = 18;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = lol.mati.caloric.swift;
+				PRODUCT_NAME = CaloricSwift;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "$(CALORIC_APP_PROFILE_UUID)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		38400E43F03A5FF8F752DA56 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 897635713ACB0208084F4131 /* Default.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Widget/CaloricWidget.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "$(CALORIC_SIGNING_IDENTITY)";
+				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_STYLE[sdk=iphoneos*]" = Manual;
+				CURRENT_PROJECT_VERSION = 18;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = lol.mati.caloric.swift.CaloricWidget;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "$(CALORIC_WIDGET_PROFILE_UUID)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		47E9A8192266CEFF6B147083 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -634,7 +714,79 @@
 			};
 			name = Release;
 		};
-		50BE7C41C014A3F4135E38BC /* Debug */ = {
+		73A5E09A65FA10D6864B783F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 897635713ACB0208084F4131 /* Default.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Resources/CaloricSwift.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 18;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = lol.mati.caloric.swift;
+				PRODUCT_NAME = CaloricSwift;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9A21CFF2C36339DCCFC67369 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = lol.mati.caloric.swift.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CaloricSwift;
+			};
+			name = Debug;
+		};
+		ABECB14CADC03CB5A4414129 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = lol.mati.caloric.swift.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CaloricSwift.app/CaloricSwift";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CA46FD90C297546EA89CAC06 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = lol.mati.caloric.swift.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CaloricSwift;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CE4DE6CA8D8083467304EEDB /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -695,103 +847,7 @@
 			};
 			name = Debug;
 		};
-		886C9D8AF314C7502671237F /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = lol.mati.caloric.swift.uitests;
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = CaloricSwift;
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		927A8B3EAAF296ED4DF5C03C /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0B863213556C30803B389431 /* Default.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_ENTITLEMENTS = Resources/CaloricSwift.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "$(CALORIC_SIGNING_IDENTITY)";
-				CODE_SIGN_STYLE = Automatic;
-				"CODE_SIGN_STYLE[sdk=iphoneos*]" = Manual;
-				CURRENT_PROJECT_VERSION = 18;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Resources/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = lol.mati.caloric.swift;
-				PRODUCT_NAME = CaloricSwift;
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "$(CALORIC_APP_PROFILE_UUID)";
-				SDKROOT = iphoneos;
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		9463D2B6AC19E47C98A8945F /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0B863213556C30803B389431 /* Default.xcconfig */;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_ENTITLEMENTS = Widget/CaloricWidget.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "$(CALORIC_SIGNING_IDENTITY)";
-				CODE_SIGN_STYLE = Automatic;
-				"CODE_SIGN_STYLE[sdk=iphoneos*]" = Manual;
-				CURRENT_PROJECT_VERSION = 18;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Widget/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = lol.mati.caloric.swift.CaloricWidget;
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "$(CALORIC_WIDGET_PROFILE_UUID)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		97A05236FD0CF43A358B6AAB /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0B863213556C30803B389431 /* Default.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_ENTITLEMENTS = Resources/CaloricSwift.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 18;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Resources/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = lol.mati.caloric.swift;
-				PRODUCT_NAME = CaloricSwift;
-				SDKROOT = iphoneos;
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		CF93C7909EBC89D8A37C8B01 /* Debug */ = {
+		DC52B637997DCCA71D7ACC58 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -806,23 +862,9 @@
 			};
 			name = Debug;
 		};
-		DC8D641B25D359A6A6879DC7 /* Debug */ = {
+		FD6849FCD2876685A313D76E /* Debug */ = {
 			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = lol.mati.caloric.swift.uitests;
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = CaloricSwift;
-			};
-			name = Debug;
-		};
-		EC9772AD05D677EB2B0C2AFA /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0B863213556C30803B389431 /* Default.xcconfig */;
+			baseConfigurationReference = 897635713ACB0208084F4131 /* Default.xcconfig */;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -832,80 +874,66 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Widget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = lol.mati.caloric.swift.CaloricWidget;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
-		};
-		FF171CD580A119385FF930B2 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = lol.mati.caloric.swift.tests;
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CaloricSwift.app/CaloricSwift";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		2DFE97E91A3228501949F3CA /* Build configuration list for PBXProject "CaloricSwift" */ = {
+		2D7F5112343F8E28FB023A13 /* Build configuration list for PBXNativeTarget "CaloricWidget" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				50BE7C41C014A3F4135E38BC /* Debug */,
-				3AED2C28BD40254602C21177 /* Release */,
+				38400E43F03A5FF8F752DA56 /* Release */,
+				FD6849FCD2876685A313D76E /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		3412865D7C5743D387360B32 /* Build configuration list for PBXNativeTarget "CaloricWidget" */ = {
+		7B220172337BF38C32C9F110 /* Build configuration list for PBXNativeTarget "CaloricSwiftUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9463D2B6AC19E47C98A8945F /* Release */,
-				EC9772AD05D677EB2B0C2AFA /* Debug */,
+				CA46FD90C297546EA89CAC06 /* Release */,
+				9A21CFF2C36339DCCFC67369 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		65FF2552417C4DA3BF1456E2 /* Build configuration list for PBXNativeTarget "CaloricSwiftUITests" */ = {
+		7D429FA367B9ED8D2407C2F1 /* Build configuration list for PBXProject "CaloricSwift" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				886C9D8AF314C7502671237F /* Release */,
-				DC8D641B25D359A6A6879DC7 /* Debug */,
+				CE4DE6CA8D8083467304EEDB /* Debug */,
+				47E9A8192266CEFF6B147083 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		7B3D3568E0E32AD06CE41372 /* Build configuration list for PBXNativeTarget "CaloricSwiftTests" */ = {
+		AF4844DA63206EC6A36DAA5E /* Build configuration list for PBXNativeTarget "CaloricSwiftTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				FF171CD580A119385FF930B2 /* Release */,
-				CF93C7909EBC89D8A37C8B01 /* Debug */,
+				ABECB14CADC03CB5A4414129 /* Release */,
+				DC52B637997DCCA71D7ACC58 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		84556BA6E13A7A32DBE82B5B /* Build configuration list for PBXNativeTarget "CaloricSwift" */ = {
+		D9216C4CEB6FB99A30BBDA78 /* Build configuration list for PBXNativeTarget "CaloricSwift" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				927A8B3EAAF296ED4DF5C03C /* Release */,
-				97A05236FD0CF43A358B6AAB /* Debug */,
+				2DE271015350BBA4A2D98721 /* Release */,
+				73A5E09A65FA10D6864B783F /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 14644A9D4319422359EDC0A7 /* Project object */;
+	rootObject = 4B06920A7811969013167A1C /* Project object */;
 }
