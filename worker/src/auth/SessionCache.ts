@@ -1,7 +1,10 @@
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
-import { SESSION_COOKIE_NAMES } from "./LegacySessionCookie.ts";
+
+// Better Auth's session cookie (`useSecureCookies` in Auth.ts), with or without
+// the `__Secure-` prefix.
+const SESSION_COOKIE_NAMES = ["__Secure-better-auth.session_token", "better-auth.session_token"];
 
 // Every authenticated request starts with Better Auth's session lookup, a D1
 // round trip (~145ms from Buenos Aires to the database in Miami). The user a

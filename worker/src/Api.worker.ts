@@ -8,7 +8,6 @@ import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 import { Api as ApiSpec } from "./api/Api.ts";
 import { Auth, AuthenticationLive, authRoutes } from "./auth/Auth.ts";
-import { withLegacySessionCookies } from "./auth/LegacySessionCookie.ts";
 import { Database } from "./db/Database.ts";
 import { Background } from "./Background.ts";
 import { Db, DbBatch } from "./db/Db.ts";
@@ -37,7 +36,7 @@ export default class Api extends Cloudflare.Worker<Api>()(
     ...(customDomain ? { domain: { name: customDomain, aliases: customDomainAliases } } : {}),
     // No placement: the Worker runs at the edge (Buenos Aires for our users)
     // and each request makes at most one D1 round trip to Miami (see Db.ts).
-    // Placement can't put a Worker next to D1 (PORT.md, Notes).
+    // Placement can't put a Worker next to D1 (README.md).
     compatibility: { flags: ["nodejs_compat"], date: "2026-10-01" },
   },
   Effect.gen(function* () {
@@ -73,7 +72,7 @@ export default class Api extends Cloudflare.Worker<Api>()(
       ),
     );
 
-    return { fetch: yield* withLegacySessionCookies(app) };
+    return { fetch: app };
   }).pipe(
     Effect.provide(Auth.layer),
     Effect.provide(Layer.mergeAll(MfpLoginLive, AudioTranscoderLive)),

@@ -13,6 +13,4 @@ The first response packet (type `102`) contains the result code and packet count
 
 ## Caloric integration
 
-`GET /search/barcode/:barcode` validates the EAN, calls MFP, normalizes the food into Caloric's regular search-food shape, and stores both the raw binary response and parsed JSON in `mfp_barcode_responses`. Successful and no-match results use `SEARCH_CACHE_TTL_DAYS` (30 days by default).
-
-Set `MFP_GUEST_ACCESS_TOKEN` on the backend. The value is distributed inside the MFP Android app but is intentionally kept out of this repository and never sent to Caloric clients.
+`GET /search/barcode/:barcode` (worker) calls this and caches the raw and parsed response. The guest token (`MFP_GUEST_ACCESS_TOKEN`) ships inside the MFP Android app; keep it out of the repo and never send it to clients.
