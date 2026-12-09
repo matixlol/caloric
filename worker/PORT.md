@@ -60,6 +60,11 @@ its watch patterns match nothing) and Postgres is stopped; `postgres-volume`
 redeploy the Postgres service (`postgres-ssl:17`, config in
 `~/.config/caloric/railway-postgres-config-before.json`).
 
+On 2026-12-09 `caloric.mati.lol` (the web app's origin; its CNAME still pointed
+at the removed Railway service and returned 404) became a custom-domain alias of
+the `prod` Worker (`CUSTOM_DOMAIN_ALIASES` in `deploy:prod`), and the
+`_railway-verify` TXT records were deleted. `railway.toml` is gone from the repo.
+
 Everything in backend/ is ported and deployed to the `dev` stage
 (`bun run deploy:dev`, https://caloric-api-dev-gc2bvpxw6mrtqmaq.mati-8c1.workers.dev):
 health, auth, sync, social, search/barcode/ANMAT, MFP session + container login,

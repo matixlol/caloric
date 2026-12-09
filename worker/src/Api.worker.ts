@@ -25,7 +25,7 @@ import { FoodSearchLive } from "./search/FoodSearchLive.ts";
 import { SearchHandlers } from "./search/http.ts";
 import { SocialHandlers } from "./social/http.ts";
 import { SyncHandlers } from "./sync/http.ts";
-import { customDomain } from "./Stage.ts";
+import { customDomain, customDomainAliases } from "./Stage.ts";
 
 export default class Api extends Cloudflare.Worker<Api>()(
   "Api",
@@ -34,7 +34,7 @@ export default class Api extends Cloudflare.Worker<Api>()(
     // Built by scripts/build-web.ts. Asset paths (/, /web/*, /.well-known/*)
     // are answered by Cloudflare's asset layer before the Worker runs.
     assets: "./dist/public",
-    ...(customDomain ? { domain: customDomain } : {}),
+    ...(customDomain ? { domain: { name: customDomain, aliases: customDomainAliases } } : {}),
     // No placement: the Worker runs at the edge (Buenos Aires for our users)
     // and each request makes at most one D1 round trip to Miami (see Db.ts).
     // Placement can't put a Worker next to D1 (PORT.md, Notes).

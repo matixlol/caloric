@@ -26,8 +26,8 @@ if ! command -v bun >/dev/null || [[ "$(bun --version)" != 1.3.10 ]]; then
   step "Install Bun 1.3.10" sudo npm install --global --force bun@1.3.10
 fi
 
-# PostgreSQL is used by backend/web-preview.sh. Chromium's native libraries
-# match the backend's Railway build; do not start daemons during snapshot setup.
+# PostgreSQL is used by backend/web-preview.sh. Chromium's native libraries are
+# needed by the MyFitnessPal browser login; do not start daemons during snapshot setup.
 packages=(postgresql openssl libglib2.0-0 libatk1.0-0 libatk-bridge2.0-0
   libcups2 libxkbcommon0 libatspi2.0-0 libxcomposite1 libxdamage1 libxfixes3
   libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2 libnss3 libnspr4)

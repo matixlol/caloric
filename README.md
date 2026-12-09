@@ -3,7 +3,7 @@
 A basic app for calorie/macros tracking that aims to get out of your way as soon as possible.
 
 ## Stack
-This project uses [Better Auth](https://www.better-auth.com/) for auth (email-code and password login), `@op-engineering/op-sqlite` for local-first mobile persistence, and the Bun backend + Postgres for sync/storage.
+This project uses [Better Auth](https://www.better-auth.com/) for auth (email-code and password login), `@op-engineering/op-sqlite` for local-first mobile persistence, and a Cloudflare Worker (`worker/`, D1) for sync/storage in production.
 
 ## Repo Layout
 
@@ -29,7 +29,7 @@ Auth (Better Auth) is configured entirely on the backend — the app has no auth
 
 ## Backend Service
 
-This repo also includes a Bun backend in `backend/` that proxies MyFitnessPal and OpenFoodFacts search, merges those with local ANMAT results, and stores upstream responses in Postgres using Drizzle migrations.
+This repo also includes a Bun backend in `backend/` that proxies MyFitnessPal and OpenFoodFacts search, merges those with local ANMAT results, and stores upstream responses in Postgres using Drizzle migrations. It is kept for local development; production runs the Cloudflare Worker port in `worker/` (see `worker/PORT.md`).
 
 To run the mobile app:
 

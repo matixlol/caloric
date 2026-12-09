@@ -23,7 +23,7 @@ export const auth = betterAuth({
     schema: { user, session, account, verification },
   }),
   trustedOrigins: [
-    // The web app shares this backend through its own Railway custom domain.
+    // The web app's own origin.
     "https://caloric.mati.lol",
     ...APP_SCHEMES,
     ...DEV_ORIGINS,

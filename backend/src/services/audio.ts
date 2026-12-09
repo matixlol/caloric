@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 // Decodes any recorded voice note (m4a/AAC from iOS, WebM/Opus from browsers) to
 // 16 kHz mono 16-bit WAV, the one format every audio-capable model accepts.
-// Requires ffmpeg on PATH (installed in the Railway image, see railway.toml).
+// Requires ffmpeg on PATH.
 // The input goes through a temp file because iOS m4a keeps its index at the
 // end, which ffmpeg cannot reach on a non-seekable pipe.
 export async function transcodeAudioToWav(input: Uint8Array, signal?: AbortSignal): Promise<Buffer> {

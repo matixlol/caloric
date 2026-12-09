@@ -47,7 +47,7 @@ cd native-swift
 BUILD_NUMBER=18 bash scripts/testflight.sh
 ```
 
-Saved credentials stay outside the repository in `~/.config/caloric/` (directory `700`, files `600`): `apple.json` references the App Manager API key; `signing.json` references the local distribution Keychain and provisioning profiles; `railway.json` references the production project token. Never paste or commit these files. `CALORIC_APPLE_CREDENTIALS` and `CALORIC_SIGNING_CREDENTIALS` support alternate locations. `scripts/appstore-connect.mjs` signs short-lived API requests without printing the key or JWT.
+Saved credentials stay outside the repository in `~/.config/caloric/` (directory `700`, files `600`): `apple.json` references the App Manager API key; `signing.json` references the local distribution Keychain and provisioning profiles. Never paste or commit these files. `CALORIC_APPLE_CREDENTIALS` and `CALORIC_SIGNING_CREDENTIALS` support alternate locations. `scripts/appstore-connect.mjs` signs short-lived API requests without printing the key or JWT.
 
 The release script renews/reuses the app and widget distribution profiles through the API, installs them in Xcode, archives with the saved distribution identity, verifies both signed products, and uploads with the API key. It then waits for Apple processing, sets release notes and assigns the internal tester group. `CALORIC_RELEASE_NOTES` can point to a text file. To finish a previously uploaded build without uploading again, run `node scripts/finish-testflight.mjs 18`.
 
