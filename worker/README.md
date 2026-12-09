@@ -3,9 +3,9 @@
 Production API and web app: an Effect `HttpApi` Cloudflare Worker deployed with Alchemy v2, on D1. The prod stage serves `backend.caloric.mati.lol` (API) and `caloric.mati.lol` (web app, alias).
 
 - `bun run test`, `bun run typecheck`
-- `bun run deploy:dev` / `bun run deploy:prod` (need `.env.dev` / `.env.prod`, gitignored, and the `caloric` Alchemy profile). Never keep a plain `.env`: Alchemy reads it for every stage.
+- `bun run deploy:dev` / `bun run deploy:prod` need only a signed-in `op` CLI. Config and secrets live in 1Password, Personal Infra, "Caloric <stage> deploy secrets": every field labelled like an env var becomes config (`OnePassword.ts`); edit the item and redeploy to change one. The Cloudflare token and account id come from Personal, "cloudflare caloric token". Shell variables override 1Password; `.env` files are ignored.
 - Schema changes: edit `src/db/schema.ts`, `bun run db:generate`; deploys apply migrations.
-- Logs: `ALCHEMY_STAGE=prod bun alchemy logs --profile caloric --since 10m`
+- Logs: `ALCHEMY_STAGE=prod bun alchemy logs --since 10m`
 - Container images (MFP login browser + ffmpeg) build with the local Docker CLI.
 
 ## Things the code doesn't tell you

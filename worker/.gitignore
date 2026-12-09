@@ -1,4 +1,4 @@
-# Deploy-time secrets (read by alchemy via effect/Config)
+# Secrets live in 1Password (see README); keep stray .env files out of git
 .env*
 # Built web assets
 dist/
