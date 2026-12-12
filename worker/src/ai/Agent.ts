@@ -67,13 +67,17 @@ const RequestFoodApprovals = Tool.make("requestFoodApprovals", {
 
 export const AssistantToolkit = Toolkit.make(SearchFoods, RequestFoodApprovals);
 
-const toNumber = SchemaTransformation.transform<number, unknown>({ decode: (input) => Number(input), encode: (n) => n });
+// OpenAI models get strict tool schemas, where an omitted optional field arrives as null.
+const toNumberOrNull = SchemaTransformation.transform<number | null, unknown>({
+  decode: (input) => (input == null ? null : Number(input)),
+  encode: (n) => n,
+});
 const NonEmptyTrimmed = Schema.Trim.check(Schema.isMinLength(1));
 
 const SearchFoodsInput = Schema.Struct({
   query: Schema.Trim.check(Schema.isMinLength(2)),
   limit: Schema.optionalKey(
-    Schema.Unknown.pipe(Schema.decodeTo(Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10 })), toNumber)),
+    Schema.Unknown.pipe(Schema.decodeTo(Schema.NullOr(Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10 }))), toNumberOrNull)),
   ),
 });
 
