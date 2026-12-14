@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablas nutricionales oficiales</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font-family: var(--font-sans, system-ui, sans-serif); color: var(--foreground, inherit); }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  input[type=search] { flex: 1 1 260px; min-width: 0; padding: 9px 12px; font: inherit; border-radius: var(--radius, 8px);
+    border: 1px solid var(--border, #8884); background: var(--card, transparent); color: inherit; }
+  .chip { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border, #8884); background: transparent; color: inherit;
+    font: inherit; font-size: 12px; cursor: pointer; }
+  .chip.on { background: var(--primary, #3b82f6); color: var(--primary-foreground, #fff); border-color: transparent; }
+  .meta { font-size: 12px; color: var(--muted-foreground, #888); margin-bottom: 10px; }
+  .list { display: grid; gap: 8px; }
+  .card { border: 1px solid var(--border, #8884); border-radius: var(--radius, 8px); padding: 12px 14px; background: var(--card, transparent); }
+  .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .name { font-weight: 600; }
+  .sub { font-size: 12px; color: var(--muted-foreground, #888); margin-top: 2px; }
+  .src { font-size: 11px; padding: 2px 7px; border-radius: 999px; white-space: nowrap; background: var(--secondary, #8882); }
+  table { border-collapse: collapse; margin-top: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  td { padding: 2px 14px 2px 0; } td.v { text-align: right; font-family: var(--font-mono, monospace); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 16px; margin-top: 8px; font-size: 13px; }
+  .grid div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border, #8883); padding: 3px 0; }
+  .grid b { font-weight: 500; font-family: var(--font-mono, monospace); font-variant-numeric: tabular-nums; }
+  .ing { font-size: 12px; margin-top: 8px; color: var(--muted-foreground, #888); }
+  .ean { font-size: 12px; margin-top: 8px; }
+  .ean code { font-family: var(--font-mono, monospace); background: var(--code-background, #8882); padding: 1px 5px; border-radius: 4px; }
+  .tag { font-size: 10px; padding: 1px 5px; border-radius: 4px; margin-left: 4px; background: var(--success-surface, #16a34a33); }
+  .tag.M { background: var(--warning-surface, #ca8a0433); }
+  .more { margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <input id="q" type="search" placeholder="Buscar marca, producto, RNPA o EAN… (ej: citric, havanna, 7798085681834)" autofocus>
+</div>
+<div class="bar" id="chips"></div>
+<div class="meta" id="meta"></div>
+<div class="list" id="list"></div>
+<div class="more"><button class="chip" id="more" hidden>Mostrar más</button></div>
+<script>
+const DATA = /*DATA*/[];
+const STATS = /*STATS*/{};
+const SRC = { I: "INAL nacional", S: "Santa Fe (ASSAL)", T: "Tucumán", R: "Río Negro" };
+const norm = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
+const HAY = DATA.map(r => norm([r[2], r[3], r[4], r[5], r[1], r[1].replace(/\D/g, ""), r[16].map(e => e[0] + " " + e[1]).join(" ")].join(" ")));
+const on = new Set(Object.keys(SRC)); let onlyEan = false, shown = 40, hits = [];
+const chips = document.getElementById("chips");
+for (const k of Object.keys(SRC)) {
+  const b = document.createElement("button"); b.className = "chip on";
+  b.textContent = `${SRC[k]} · ${(STATS.bySrc[k] || 0).toLocaleString("es-AR")}`;
+  b.onclick = () => { on.has(k) ? on.delete(k) : on.add(k); b.classList.toggle("on"); run(); };
+  chips.appendChild(b);
+}
+const eb = document.createElement("button"); eb.className = "chip"; eb.textContent = "Solo con EAN";
+eb.onclick = () => { onlyEan = !onlyEan; eb.classList.toggle("on"); run(); }; chips.appendChild(eb);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const n = (v, u) => v === null || v === undefined ? "—" : `${String(v).replace(".", ",")}${u ? " " + u : ""}`;
+function card(r) {
+  const [s, rnpa, marca, fant, den, cat, por, kcal, carb, sug, prot, fat, sat, fib, sod, ing, eans] = r;
+  const title = [marca, fant].filter(Boolean).join(" · ") || den;
+  const nut = [["Energía", n(kcal, "kcal")], ["Carbohidratos", n(carb, "g")], ["Azúcares", n(sug, "g")], ["Proteínas", n(prot, "g")],
+    ["Grasas totales", n(fat, "g")], ["Saturadas", n(sat, "g")], ["Fibra", n(fib, "g")], ["Sodio", n(sod, "mg")]];
+  return `<div class="card"><div class="top"><div><div class="name">${esc(title)}</div>
+    <div class="sub">${esc(den)}${cat ? " · " + esc(cat) : ""}</div>
+    <div class="sub">RNPA ${esc(rnpa)}${por ? " · Porción: " + esc(por) : ""}</div></div>
+    <span class="src">${SRC[s]}</span></div>
+    <div class="grid">${nut.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
+    ${ing ? `<div class="ing">Ingredientes: ${esc(ing)}${ing.length >= 240 ? "…" : ""}</div>` : ""}
+    ${eans.length ? `<div class="ean">${eans.slice(0, 6).map(e => `<div><code>${e[0]}</code> ${esc(e[1])}<span class="tag ${e[2]}">${e[2] === "A" ? "match alto" : "match medio"}</span></div>`).join("")}${eans.length > 6 ? `<div class="sub">+${eans.length - 6} EAN más</div>` : ""}</div>` : ""}
+  </div>`;
+}
+function run() {
+  const terms = norm(document.getElementById("q").value).split(/\s+/).filter(Boolean);
+  hits = [];
+  for (let i = 0; i < DATA.length; i++) {
+    const r = DATA[i];
+    if (!on.has(r[0]) || (onlyEan && !r[16].length)) continue;
+    if (terms.every(t => HAY[i].includes(t))) hits.push(i);
+  }
+  shown = 40; render();
+}
+function render() {
+  document.getElementById("meta").textContent =
+    `${hits.length.toLocaleString("es-AR")} de ${STATS.total.toLocaleString("es-AR")} productos con tabla nutricional · ${STATS.eans.toLocaleString("es-AR")} EAN asociados vía SEPA`;
+  document.getElementById("list").innerHTML = hits.slice(0, shown).map(i => card(DATA[i])).join("");
+  document.getElementById("more").hidden = hits.length <= shown;
+}
+document.getElementById("more").onclick = () => { shown += 40; render(); };
+let t; document.getElementById("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 150); });
+document.getElementById("q").value = "citric"; run();
+</script>
+</body>
+</html>
