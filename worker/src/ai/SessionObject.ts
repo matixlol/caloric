@@ -1,5 +1,5 @@
 import { RuntimeContext } from "alchemy";
-import * as Cloudflare from "alchemy/Cloudflare";
+import * as Cloudflare from "@alchemy.run/cloudflare";
 import type { HttpEffect } from "alchemy/Http";
 import * as LanguageModel from "effect/ai/LanguageModel";
 import * as Effect from "effect/Effect";

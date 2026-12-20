@@ -35,23 +35,7 @@ function getBooleanEnv(name: string, fallback: boolean): boolean {
   throw new Error(`Environment variable ${name} must be a valid boolean`);
 }
 
-const reasoningEfforts = ["minimal", "low", "medium", "high"] as const;
-export type ReasoningEffort = (typeof reasoningEfforts)[number];
-
-function getReasoningEffort(name: string, fallback: ReasoningEffort): ReasoningEffort {
-  const raw = Bun.env[name];
-  if (!raw) {
-    return fallback;
-  }
-
-  const normalized = raw.trim().toLowerCase();
-  const parsed = reasoningEfforts.find((level) => level === normalized);
-  if (parsed) {
-    return parsed;
-  }
-
-  throw new Error(`Environment variable ${name} must be one of: ${reasoningEfforts.join(", ")}`);
-}
+export type ReasoningEffort = "minimal" | "low" | "medium" | "high";
 
 function parseTrustedOrigins(raw: string | undefined): string[] {
   if (!raw) {
@@ -102,7 +86,7 @@ export const config = {
   // OpenRouter reports its configuration error if an AI route is actually used
   // without a key; all non-AI routes remain available.
   openRouterApiKey: Bun.env.OPENROUTER_API_KEY?.trim() || undefined,
-  // OpenRouter model ID, optionally pinned to one upstream: "<model>@<provider>".
-  aiModel: Bun.env.AI_MODEL?.trim() || "meta/muse-wonder",
-  aiReasoningEffort: getReasoningEffort("AI_REASONING_EFFORT", "minimal"),
+  // Fixed in code, matching the Worker (worker/src/ai/Model.ts).
+  aiModel: "openai/gpt-6.3-astra",
+  aiReasoningEffort: "minimal" as ReasoningEffort,
 };

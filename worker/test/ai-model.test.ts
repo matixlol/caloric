@@ -7,24 +7,8 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import { runAssistantLoop, type SessionState, systemMessage } from "../src/ai/Agent.ts";
 import type { AgentEvent } from "../src/ai/Domain.ts";
-import { AssistantModelLive, openRouterModel } from "../src/ai/Model.ts";
+import { AssistantModelLive } from "../src/ai/Model.ts";
 import { FoodSearch } from "../src/search/FoodSearch.ts";
-
-describe("openRouterModel", () => {
-  test("sets reasoning effort", () => {
-    expect(openRouterModel("meta/muse-wonder", "minimal")).toEqual({
-      model: "meta/muse-wonder",
-      config: { reasoning: { effort: "minimal" } },
-    });
-  });
-
-  test("pins an upstream provider without fallbacks", () => {
-    expect(openRouterModel("thinkingmachines/inkling@together", "low")).toEqual({
-      model: "thinkingmachines/inkling",
-      config: { reasoning: { effort: "low" }, provider: { order: ["together"], allow_fallbacks: false } },
-    });
-  });
-});
 
 // OpenRouter's streaming wire format, answered by a fake HttpClient.
 const chunk = (body: Record<string, unknown>) =>
@@ -54,7 +38,7 @@ const responses = [
 ];
 
 describe("AssistantModelLive over OpenRouter", () => {
-  test("sends tools, media, reasoning and provider pinning, and parses the stream", async () => {
+  test("sends tools, media and reasoning, and parses the stream", async () => {
     const requests: Array<{ url: string; headers: Record<string, string>; body: Record<string, any> }> = []; // parsed JSON request bodies
     const httpClient = HttpClient.make((request) =>
       Effect.sync(() => {
@@ -70,8 +54,6 @@ describe("AssistantModelLive over OpenRouter", () => {
         ConfigProvider.layer(
           ConfigProvider.fromUnknown({
             OPENROUTER_API_KEY: "sk-test",
-            AI_MODEL: "thinkingmachines/inkling@together",
-            AI_REASONING_EFFORT: "low",
           }),
         ),
       ),
@@ -111,10 +93,9 @@ describe("AssistantModelLive over OpenRouter", () => {
     expect(first.headers.authorization).toBe("Bearer sk-test");
     expect(first.headers["x-title"]).toBe("Caloric");
     expect(first.body).toMatchObject({
-      model: "thinkingmachines/inkling",
+      model: "openai/gpt-6.3-astra",
       stream: true,
-      reasoning: { effort: "low" },
-      provider: { order: ["together"], allow_fallbacks: false },
+      reasoning: { effort: "minimal" },
     });
     expect(first.body.messages[1].content).toEqual([
       { type: "text", text: "log this" },
@@ -124,8 +105,8 @@ describe("AssistantModelLive over OpenRouter", () => {
     expect(first.body.tools.map((tool: { function: { name: string } }) => tool.function.name)).toEqual(["searchFoods", "requestFoodApprovals"]);
     expect(first.body.tools[0].function.parameters).toMatchObject({
       type: "object",
-      required: ["query"],
-      properties: { query: { type: "string" }, limit: { type: "integer" } },
+      required: ["query", "limit"],
+      properties: { query: { type: "string" }, limit: { anyOf: [{ type: "integer" }, { type: "null" }] } },
     });
 
     // The second call replays the tool call and its result.

@@ -4,8 +4,8 @@ const env = globalThis.process?.env ?? {};
 
 export const isProduction = env.ALCHEMY_STAGE === "prod";
 
-// Custom domain to attach. Production uses backend/'s hostname so the iOS app
-// needs no update; `deploy:prod:staged` leaves it off (workers.dev only).
+// Custom domain to attach (production: backend.caloric.mati.lol, which the
+// apps call). Unset means workers.dev only.
 export const customDomain = env.CUSTOM_DOMAIN || undefined;
 
 // Extra hostnames (comma-separated) that serve the same Worker. Production

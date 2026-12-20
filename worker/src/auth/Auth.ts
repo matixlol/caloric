@@ -23,8 +23,7 @@ const csv = (name: string) =>
   );
 
 const make = Effect.gen(function* () {
-  // Production reuses the Railway backend's secret so existing session
-  // cookies stay valid (alchemy.run.ts refuses a prod deploy without it);
+  // Production must keep its secret so existing session cookies stay valid (alchemy.run.ts refuses a prod deploy without it);
   // other stages may omit it and get an auto-provisioned random secret.
   const secret = yield* Config.Redacted("BETTER_AUTH_SECRET").pipe(Config.option);
   const extraOrigins = yield* csv("AUTH_TRUSTED_ORIGINS");
@@ -37,7 +36,7 @@ const make = Effect.gen(function* () {
     ...(Option.isSome(secret) ? { secret: secret.value } : {}),
     ...(Option.isSome(baseURL) ? { baseURL: baseURL.value } : {}),
     trustedOrigins: ["https://caloric.mati.lol", ...APP_SCHEMES, ...extraOrigins],
-    // Railway issued `__Secure-` cookies, and the iOS app replays the stored
+    // Production issues `__Secure-` cookies, and the iOS app replays the stored
     // cookie name verbatim; keep issuing (and reading) the same name.
     //
     // Alchemy builds a Better Auth instance (and D1 client) per request, so the

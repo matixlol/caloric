@@ -131,6 +131,13 @@ describe("runAssistantLoop tools", () => {
     expect(toolResults).toEqual([{ error: "Invalid searchFoods input." }, { error: "Unknown result IDs: r9" }]);
   });
 
+  test("searches with a null limit, as OpenAI strict tool schemas send it", async () => {
+    const model = scriptedModel([{ tools: [{ name: "searchFoods", input: { query: "banana", limit: null } }] }, { text: "Which banana?" }]);
+    const state = session();
+    await run(state, model.layer);
+    expect(state.searchResultsByLocalId.r1?.name).toBe("Banana");
+  });
+
   test("stores the transcript as assistant and tool messages", async () => {
     const model = scriptedModel([
       { tools: [{ name: "searchFoods", input: { query: "banana", limit: "3" } }] },
