@@ -1,5 +1,8 @@
 #!/bin/bash
 set -eo pipefail
+# T3 Code runs as a system service, which can't see the signing keychains; this helper can.
+with_keychains="$HOME/.local/bin/with-keychains"
+if [[ -z "${WITH_KEYCHAINS:-}" && -x "$with_keychains" ]]; then exec "$with_keychains" "$BASH" "$0" "$@"; fi
 cd "$(dirname "$0")/.."
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 caloric_apple_credentials="${CALORIC_APPLE_CREDENTIALS:-$HOME/.config/caloric/apple.json}"
